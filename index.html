@@ -1,18 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="zh-Hant">
 <head>
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Z21YT4BGY"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6Z21YT4BGY');
-</script>
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="2027 年金融風險與台灣經濟展望互動式專題整理">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="2027 年金融風險與台灣經濟展望互動式專題整理" name="description"/>
 <title>2027 金融風險與台灣經濟展望｜精算大會專題</title>
 <style>
 :root{--bg:#f4f6f8;--panel:#fff;--ink:#172536;--muted:#64748b;--line:#e3e8ef;--blue:#174a70;--blue2:#2879a7;--teal:#dff2f2;--red:#a84f57;--shadow:0 8px 28px rgba(23,37,54,.07)}
@@ -92,69 +84,357 @@ body.dark .scenario-output,body.dark .callout{background:#203443}
 @media(max-width:900px){.layout{grid-template-columns:1fr;padding:18px 14px}.sidebar{position:relative;top:auto;max-height:none;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:10px}.sidebar-title{display:none}.nav-link{display:inline-block;flex:0 0 auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top-inner{padding:10px 14px}.brand{font-size:13px}.hero{padding:28px 22px}.content-section{padding:18px 16px}}
 @media(max-width:520px){.top-actions button{padding:7px 9px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.watch-grid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}}
 @media print{.topbar,.sidebar,.toolbar,.interactive-panel,.collapse-btn{display:none!important}.layout{display:block;padding:0}.content-section{box-shadow:none;break-inside:avoid}body{background:white}}
+
+.slide-figure{margin:16px 0;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;overflow:hidden}
+.slide-figure summary{cursor:pointer;padding:11px 14px;color:var(--blue);font-size:13px;font-weight:700;list-style-position:inside}
+.slide-figure[open] summary{border-bottom:1px solid var(--line);background:#f1f6f9}
+.slide-figure figure{margin:0;padding:12px}
+.slide-figure img{display:block;width:100%;height:auto;border-radius:8px;background:#e8edf1}
+.slide-figure figcaption{font-size:12px;color:var(--muted);margin-top:7px}
+body.dark .slide-figure{background:#172330}
+body.dark .slide-figure[open] summary{background:#203443}
+@media print{.slide-figure{break-inside:avoid}.slide-figure:not([open])>*:not(summary){display:none}.slide-figure summary{display:none}.slide-figure[open] figure{display:block}}
+
+
+/* Editorial chart system: redraw source data as responsive, accessible web graphics */
+:root{--chart-blue:#236b91;--chart-cyan:#58a6b8;--chart-amber:#d39b45;--chart-red:#b85b61;--chart-green:#568b79}
+.chart-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;box-shadow:var(--shadow)}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.chart-head h3{margin:0!important;color:var(--blue)!important;font-size:16px}
+.chart-note{font-size:12px;color:var(--muted);margin:4px 0 0}
+.chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-svg text{font-family:inherit;fill:var(--muted);font-size:11px}
+.chart-svg .axis{stroke:var(--line);stroke-width:1}
+.chart-svg .bar{fill:var(--chart-blue)}
+.chart-svg .bar.alt{fill:var(--chart-cyan)}
+.chart-svg .point{fill:var(--chart-blue);stroke:var(--panel);stroke-width:3}
+.chart-svg .line{fill:none;stroke:var(--chart-blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart-svg .value{fill:var(--ink);font-size:12px;font-weight:750}
+.chart-caption{font-size:11px;color:var(--muted);margin-top:8px}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metric-card{border:1px solid var(--line);border-radius:13px;padding:14px;background:var(--panel)}
+.metric-card small{display:block;color:var(--muted);font-size:11px}
+.metric-card strong{display:block;font-size:24px;line-height:1.35;color:var(--blue);margin:3px 0}
+.metric-card p{font-size:12px;color:var(--muted);margin:0}
+.risk-explorer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.risk-tile{display:flex;align-items:center;gap:10px;min-width:0;min-height:0;border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:var(--panel);text-align:left;cursor:pointer}
+.risk-tile[aria-pressed=true]{border-color:var(--chart-blue);background:#eaf3f8;box-shadow:inset 3px 0 0 var(--chart-blue)}
+.risk-no{display:grid!important;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:#edf4f8;color:var(--blue)!important;font-size:11px!important;font-weight:800}
+.risk-copy{display:block;min-width:0}
+.risk-copy b{display:block;color:var(--blue);font-size:13px;line-height:1.35;margin:0 0 2px;white-space:normal}
+.risk-copy small{display:block;color:var(--muted);font-size:11px;line-height:1.35}
+.risk-detail{border-radius:12px;background:#f1f6f8;padding:13px 14px;min-height:0}
+.risk-detail h4{margin:0 0 5px!important;color:var(--blue);font-size:14px}
+.risk-detail p{font-size:13px;line-height:1.6;margin:0}
+.flowline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch;margin:14px 0}
+.flow-step{background:#eef5f8;border-radius:12px;padding:12px;font-size:12px;color:#274d64;position:relative}
+.flow-step b{display:block;font-size:13px;margin-bottom:4px}
+.flow-step:not(:last-child):after{content:"›";position:absolute;right:-8px;top:28%;font-size:22px;color:var(--chart-blue);z-index:1}
+body.dark .risk-tile[aria-pressed=true],body.dark .risk-detail,body.dark .flow-step{background:#203443}
+body.dark .risk-tile[aria-pressed=true]{border-color:#65b3d2}
+@media(max-width:700px){.risk-explorer{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.risk-tile{padding:9px 8px;gap:8px}.risk-copy b{font-size:12px}.risk-copy small{font-size:10px}.chart-grid{grid-template-columns:1fr}.flowline{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-step:nth-child(2):after{display:none}}
+@media(max-width:420px){.risk-explorer{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.risk-tile{padding:8px 7px;gap:7px}.risk-no{flex-basis:26px;width:26px;height:26px}.risk-copy b{font-size:11px}.risk-copy small{font-size:9px}.flowline{grid-template-columns:1fr}.flow-step:after{display:none!important}}
+
+/* Mobile-first reading and chart accessibility */
+.reading-key{display:grid;gap:5px;margin:10px 0 4px;padding-left:24px}
+.reading-key li{padding:2px 0 2px 3px;margin:0;line-height:1.55}
+.reading-key strong{color:var(--blue);font-size:14px;margin-right:8px}
+.reading-key span{font-size:13px;color:var(--muted)}
+#section-1 .section-body>p:first-child{margin-bottom:8px}
+#section-1 .section-body{font-size:14px}
+.chart-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.chart-scroll .chart-svg{width:100%;min-width:600px;height:auto;display:block}
+.chart-svg text{font-size:16px}
+.chart-svg .value{font-size:18px}
+.chart-caption,.chart-note{font-size:14px;line-height:1.65}
+.chart-legend{font-size:14px;gap:14px}
+.metric-card{padding:16px}
+.metric-card small{font-size:14px}
+.metric-card p{font-size:14px;line-height:1.6}
+.flow-step{font-size:15px;line-height:1.55;padding:14px}
+.flow-step b{font-size:16px}
+.scenario-tabs{display:flex;flex-wrap:wrap;gap:9px}
+.scenario-tabs button{min-height:48px;padding:10px 16px;font-size:15px;touch-action:manipulation}
+.scenario-output{font-size:16px;line-height:1.75}
+button,.btn{touch-action:manipulation}
+@media(max-width:700px){
+ .chart-panel{padding:14px;margin:14px 0}
+ .chart-head h3{font-size:18px;line-height:1.45}
+ .chart-scroll .chart-svg{min-width:620px}
+ .reading-key p{padding:13px 14px}
+ .reading-key strong{font-size:17px}
+ .reading-key span{font-size:16px;line-height:1.65}
+ .flowline{grid-template-columns:1fr;gap:10px}
+ .flow-step:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-17px;transform:translateX(50%)}
+}
+
+
+/* Responsive chart redesign: desktop vector charts, mobile-native compositions */
+.chart-scroll{width:100%;max-width:100%;overflow:hidden;padding:4px 0 8px}
+.chart-scroll .chart-svg{width:100%;min-width:0;height:auto;display:block;overflow:hidden}
+.chart-mobile{display:none}
+.chart-panel{min-width:0;max-width:100%;overflow:hidden}
+.chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.table-wrap{max-width:100%;overflow-x:auto}
+table{font-size:13px}
+.mobile-data-list{display:grid;gap:13px}
+.mobile-data-item{min-width:0}
+.mobile-data-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.mobile-data-top span{font-size:14px;color:var(--ink);font-weight:600}
+.mobile-data-top strong{font-size:16px;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mobile-track{height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.mobile-track i{height:100%;display:block;border-radius:99px;background:var(--chart-blue)}
+.mobile-flow{display:grid;gap:0}
+.mobile-flow-step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;align-items:start;padding:12px 0;position:relative}
+.mobile-flow-step:not(:last-child):after{content:"↓";position:absolute;left:10px;bottom:-8px;color:var(--chart-blue);font-weight:800;z-index:1}
+.mobile-flow-no{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--soft-blue,#e8f1f6);color:var(--blue);font-size:12px;font-weight:800}
+.mobile-flow-step strong{display:block;font-size:15px;color:var(--ink);margin:1px 0 3px}
+.mobile-flow-step p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.mobile-chart-note{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+.mobile-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mobile-stat{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--panel);min-width:0}
+.mobile-stat span{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.mobile-stat strong{display:block;font-size:19px;line-height:1.35;color:var(--blue);margin:5px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mobile-stat small{font-size:11px;color:var(--muted)}
+.mobile-scenario-grid{display:grid;gap:10px}
+.mobile-scenario{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--panel)}
+.mobile-scenario>span{font-size:14px;font-weight:750;color:var(--blue)}
+.mobile-pair{display:flex;justify-content:space-between;gap:10px;padding-top:8px}
+.mobile-pair b{font-size:13px;color:var(--muted)}
+.mobile-pair strong{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mobile-scenario.is-caution{border-color:#d8b1a7}
+.mobile-scenario.is-muted{background:var(--panel)}
+.mobile-scenario p{margin:7px 0 0;font-size:13px;color:var(--muted)}
+.mobile-two-metric{display:grid;gap:16px}
+.mobile-metric-group h4{margin:0 0 12px;color:var(--blue);font-size:14px}
+.mobile-quadrants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mobile-quadrant{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);min-width:0}
+.mobile-quadrant span{display:block;font-size:12px;line-height:1.45;color:var(--muted);min-height:34px}
+.mobile-quadrant strong{display:block;font-size:16px;color:var(--blue);margin-top:8px}
+.mobile-quadrant p{font-size:13px;margin:5px 0 0;color:var(--ink)}
+.mobile-year-grid{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mobile-year-head,.mobile-year-row{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:4px;align-items:center;padding:11px 8px;text-align:center}
+.mobile-year-head{background:var(--soft-blue,#e8f1f6);font-size:12px;color:var(--muted)}
+.mobile-year-row{border-top:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.mobile-year-row strong{text-align:left;font-size:12px;line-height:1.35}
+.mobile-year-row .is-highlight{font-weight:800;color:var(--blue)}
+.mobile-fx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mobile-fx-card{border:1px solid var(--line);border-radius:12px;padding:12px 9px;text-align:center;min-width:0}
+.mobile-fx-card span{display:block;font-size:12px;color:var(--muted)}
+.mobile-fx-card strong{display:block;font-size:18px;margin:7px 0;font-variant-numeric:tabular-nums}
+.mobile-fx-card small{font-size:10px;color:var(--muted)}
+.mobile-fx-card.positive strong{color:#27785e}
+.mobile-fx-card.negative strong{color:#b34f55}
+.mobile-quarter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.mobile-quarter{height:128px;border:1px solid var(--line);border-radius:10px;padding:8px 5px 7px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+.mobile-quarter span{font-size:11px;color:var(--muted)}
+.mobile-quarter strong{font-size:12px;color:var(--blue);font-variant-numeric:tabular-nums}
+.mobile-vtrack{height:52px;width:15px;background:var(--line);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.mobile-vtrack i{width:100%;display:block;background:var(--chart-blue);border-radius:6px 6px 0 0}
+@media(max-width:700px){
+ .chart-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .chart-panel{padding:15px;margin:0 0 14px;border-radius:15px}
+ .chart-head h3{font-size:17px;line-height:1.45}
+ .chart-note{font-size:12px;line-height:1.5}
+ .chart-scroll{display:none}
+ .chart-mobile{display:block;margin-top:12px}
+ .chart-caption{font-size:12px;line-height:1.6}
+ .flowline{grid-template-columns:1fr;gap:8px}
+ .flow-step{font-size:13px;padding:13px}
+ .flow-step b{font-size:14px}
+ .flow-step:not(:last-child):after{content:"↓";display:block;position:static;text-align:center;transform:none;margin:3px auto -8px}
+ .table-wrap{border-radius:10px}
+ table{min-width:560px;font-size:12px}
+ th,td{padding:9px 10px}
+}
+@media(max-width:380px){
+ .mobile-stat-grid{grid-template-columns:1fr 1fr}
+ .mobile-quadrants{grid-template-columns:1fr}
+ .mobile-fx-grid{gap:6px}
+ .mobile-fx-card{padding:10px 5px}
+ .mobile-fx-card strong{font-size:16px}
+ .mobile-quarter-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .mobile-year-head,.mobile-year-row{padding:10px 5px}
+}
+
+.mobile-contribution-group{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+.mobile-contribution-group h4{margin:0 0 12px;color:var(--blue);font-size:14px}
+.mobile-contribution-group.negative{background:var(--panel)}
+.mobile-contribution-group.negative p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+/* Layout integrity: keep every chart inside the chart overview section */
+#section-charts .chart-grid{width:100%;min-width:0;align-items:stretch}
+#section-charts .chart-panel{width:100%;min-width:0;max-width:100%;margin:0 0 16px;align-self:stretch}
+#section-charts .chart-panel:last-child{margin-bottom:0}
+#section-charts .chart-head,#section-charts .chart-caption,
+#section-charts .chart-scroll,#section-charts .chart-mobile{min-width:0;max-width:100%}
+#section-charts .mobile-contribution-group{width:100%;min-width:0}
+#section-charts .mobile-data-list{width:100%;min-width:0}
+#section-charts .mobile-data-item{width:100%;min-width:0}
+#section-charts .mobile-data-top{min-width:0;flex-wrap:wrap}
+#section-charts .mobile-data-top span{min-width:0}
+@media(max-width:700px){
+  #section-charts{padding:16px 14px}
+  #section-charts .chart-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  #section-charts .chart-panel{padding:14px;margin:0;width:100%;border-radius:14px}
+  #section-charts .chart-mobile{width:100%;margin-top:10px}
+  #section-charts .mobile-contribution-group{padding:12px}
+  #section-charts .mobile-data-list{gap:12px}
+  #section-charts .mobile-data-top{align-items:center;gap:8px}
+  #section-charts .mobile-data-top span{font-size:14px}
+  #section-charts .mobile-data-top strong{font-size:15px}
+  #section-charts .mobile-track{height:8px}
+}
+
+
+/* Final chart section rhythm and consistent card boundaries */
+#section-charts .chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+#section-charts .chart-panel{box-sizing:border-box;min-width:0;width:100%;margin:0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+#section-charts .chart-head{margin-bottom:14px}
+#section-charts .chart-head h3{line-height:1.45;overflow-wrap:anywhere}
+#section-charts .chart-note{line-height:1.55}
+#section-charts .chart-caption{line-height:1.65;margin:14px 0 0}
+@media(max-width:700px){
+  #section-charts .chart-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  #section-charts .chart-panel{padding:17px 16px;margin:0;border-radius:15px}
+  #section-charts .chart-head{margin-bottom:12px}
+  #section-charts .chart-head h3{font-size:17px;line-height:1.5}
+  #section-charts .chart-note{font-size:13px;line-height:1.6}
+  #section-charts .chart-caption{font-size:13px;line-height:1.7;margin-top:13px}
+  #section-charts .flowline{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  #section-charts .flow-step{min-width:0;line-height:1.6}
+  #section-charts .flow-step:after{display:none!important}
+}
+
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="top-inner">
-    <div class="brand">ACTUARIAL INSIGHT / 2027</div>
-    <div class="top-actions">
-      <button id="themeBtn">深色模式</button>
-      <button onclick="window.print()">列印／另存 PDF</button>
-    </div>
-  </div>
+<div class="top-inner">
+<div class="brand">ACTUARIAL INSIGHT / 2027</div>
+<div class="top-actions">
+<button id="themeBtn">深色模式</button>
+<button onclick="window.print()">列印／另存 PDF</button>
+</div>
+</div>
 </header>
 <div class="layout">
-  <aside class="sidebar">
-    <div class="sidebar-title">專題章節</div>
-    <a href="#section-0" class="nav-link" data-target="section-0">專題導覽</a><a href="#section-1" class="nav-link" data-target="section-1">閱讀指南</a><a href="#section-2" class="nav-link" data-target="section-2">一、整場演講的核心結論</a><a href="#section-3" class="nav-link" data-target="section-3">二、2026 年全球經濟回顧：能源與 AI</a><a href="#section-4" class="nav-link" data-target="section-4">三、美國政治變化與金融市場</a><a href="#section-5" class="nav-link" data-target="section-5">四、2027 年全球與台灣經濟展望</a><a href="#section-6" class="nav-link" data-target="section-6">五、2027 年六大金融風險</a><a href="#section-7" class="nav-link" data-target="section-7">六、AI 前景與金融風險</a><a href="#section-8" class="nav-link" data-target="section-8">七、壽險精算與資產負債管理的延伸觀察</a><a href="#section-9" class="nav-link" data-target="section-9">八、2027 年建議追蹤指標</a><a href="#section-10" class="nav-link" data-target="section-10">九、總結與重點判斷</a><a href="#section-11" class="nav-link" data-target="section-11">十、資料來源、辨識限制與使用提醒</a>
-  </aside>
-  <main>
-    <div class="hero">
-      <div class="kicker">2026 年 11 月｜精算大會專題</div>
-      <h1>2027 年金融風險<br>與台灣經濟展望</h1>
-      <p>從全球景氣、AI 投資循環、美國政策，到台灣經濟與壽險資產負債管理的互動式研究筆記。</p>
-      <div class="hero-meta"><span class="pill">演講／簡報整理</span><span class="pill">金融風險</span><span class="pill">IFRS 17／ALM 延伸</span></div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><small>全球 2027 基準情境</small><strong>3.4%</strong><span>簡報情境預測</span></div>
-      <div class="stat"><small>台灣 2027 成長預測</small><strong>5.82–6.45%</strong><span>四家機構預測區間</span></div>
-      <div class="stat"><small>台灣 2027 政策利率</small><strong>2.0%</strong><span>簡報預期維持</span></div>
-      <div class="stat"><small>金融風險整理</small><strong>6 大類</strong><span>依簡報第 24 頁</span></div>
-    </div>
-
-    <div class="toolbar">
-      <input class="search" id="searchInput" type="search" placeholder="搜尋關鍵字，例如：信用利差、AI、匯率、IFRS 17…">
-      <button id="expandAll">全部展開</button>
-      <button id="clearSearch">清除搜尋</button>
-    </div>
-
-    <div class="interactive-panel">
-      <h3>2027 全球經濟情境切換</h3>
-      <p class="small-muted">依簡報「2027 全球－三種情境」整理，可切換查看主要假設。</p>
-      <div class="scenario-tabs">
-        <button class="active" data-scenario="base">基準情境</button>
-        <button data-scenario="optimistic">樂觀情境</button>
-        <button data-scenario="pessimistic">悲觀情境</button>
-      </div>
-      <div class="scenario-output" id="scenarioOutput">
-        <strong>基準情境｜全球成長 3.4%</strong><br>
+<aside class="sidebar">
+<div class="sidebar-title">專題章節</div>
+<a class="nav-link" data-target="section-0" href="#section-0">專題導覽</a><a class="nav-link" data-target="section-1" href="#section-1">閱讀指南</a><a class="nav-link" data-target="section-charts" href="#section-charts">圖表總覽</a><a class="nav-link" data-target="section-2" href="#section-2">一、整場演講的核心結論</a><a class="nav-link" data-target="section-3" href="#section-3">二、2026 年全球經濟回顧：能源與 AI</a><a class="nav-link" data-target="section-4" href="#section-4">三、美國政治變化與金融市場</a><a class="nav-link" data-target="section-5" href="#section-5">四、2027 年全球與台灣經濟展望</a><a class="nav-link" data-target="section-6" href="#section-6">五、2027 年六大金融風險</a><a class="nav-link" data-target="section-7" href="#section-7">六、AI 前景與金融風險</a><a class="nav-link" data-target="section-8" href="#section-8">七、壽險精算與資產負債管理的延伸觀察</a><a class="nav-link" data-target="section-9" href="#section-9">八、2027 年建議追蹤指標</a><a class="nav-link" data-target="section-10" href="#section-10">九、總結與重點判斷</a><a class="nav-link" data-target="section-11" href="#section-11">十、資料來源、辨識限制與使用提醒</a>
+</aside>
+<main>
+<div class="hero">
+<div class="kicker">2026 年 11 月｜精算大會專題</div>
+<h1>2027 年金融風險<br/>與台灣經濟展望</h1>
+<p>從全球景氣、AI 投資循環、美國政策，到台灣經濟與壽險資產負債管理的互動式研究筆記。</p>
+<div class="hero-meta"><span class="pill">演講／簡報整理</span><span class="pill">金融風險</span><span class="pill">IFRS 17／ALM 延伸</span></div>
+</div>
+<div class="callout" style="margin-top:16px">
+<strong>閱讀方式：</strong>本專題供與會者會後閱讀與延伸參考。演講內容、整理歸納與精算延伸觀察會分別標示。
+</div>
+<div class="stats">
+<div class="stat"><small>全球 2027 基準情境</small><strong>3.4%</strong><span>簡報情境預測</span></div>
+<div class="stat"><small>台灣 2027 成長預測</small><strong>5.82–6.45%</strong><span>四家機構預測區間</span></div>
+<div class="stat"><small>台灣 2027 政策利率</small><strong>2.0%</strong><span>簡報預期維持</span></div>
+<div class="stat"><small>金融風險整理</small><strong>6 大類</strong><span>依簡報第 24 頁</span></div>
+</div>
+<div class="toolbar">
+<input class="search" id="searchInput" placeholder="搜尋關鍵字，例如：信用利差、AI、匯率、IFRS 17…" type="search"/>
+<button id="expandAll">全部展開</button>
+<button id="clearSearch">清除搜尋</button>
+</div>
+<div class="interactive-panel">
+<h3>2027 全球經濟情境切換</h3>
+<p class="small-muted">依簡報「2027 全球－三種情境」整理，可切換查看主要假設。</p>
+<div class="scenario-tabs">
+<button aria-pressed="true" class="active" data-scenario="base" type="button">基準情境</button>
+<button aria-pressed="false" data-scenario="optimistic" type="button">樂觀情境</button>
+<button aria-pressed="false" data-scenario="pessimistic" type="button">悲觀情境</button>
+</div>
+<div class="scenario-output" id="scenarioOutput">
+<strong>基準情境｜全球成長 3.4%</strong><br/>
         中東局勢逐步改善，荷姆茲海峽於 2027 年 3 月起恢復通行；AI 投資回報表現普通。
       </div>
-    </div>
-
-    <section class="content-section" id="section-0" data-title="專題導覽"><div class="section-heading"><span class="section-index">00</span><h2>專題導覽</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><p>2027 年金融風險
+</div>
+<section class="content-section" data-title="專題導覽" id="section-0"><div class="section-heading"><span class="section-index">00</span><h2>專題導覽</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><p>2027 年金融風險
 與台灣經濟展望</p>
 <p>2026 年 11 月精算大會｜經濟研究專題整理</p>
-<p>整理依據：現場簡報照片（第 24–27 頁等）及演講語音辨識逐字稿</p></div></section><section class="content-section" id="section-1" data-title="閱讀指南"><div class="section-heading"><span class="section-index">01</span><h2>閱讀指南</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><p>本文件將演講內容整理為經濟展望、AI 投資風險、美國政治與貨幣政策、台灣經濟預測、六大金融風險，以及壽險精算工作上的延伸觀察。</p>
-<p>閱讀時請區分三種內容：①「演講／簡報內容」為來源直接支持的觀點與數字；②「整理與歸納」為將演講內容重新組織後的摘要；③「精算延伸觀察」為依壽險資產負債管理角度所作的分析，並非講者原話。</p></div></section><section class="content-section" id="section-2" data-title="一、整場演講的核心結論"><div class="section-heading"><span class="section-index">02</span><h2>一、整場演講的核心結論</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><ul>
+<p>整理依據：現場簡報照片（共 24 張，含第 24–27 頁等）及演講語音辨識逐字稿</p></div></section><section class="content-section" data-title="閱讀指南" id="section-1"><div class="section-heading"><span class="section-index">01</span><h2>閱讀指南</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><p>本文件將演講內容整理為經濟展望、AI 投資風險、美國政治與貨幣政策、台灣經濟預測、六大金融風險，以及壽險精算工作上的延伸觀察。</p>
+<ol class="reading-key">
+<li><strong>演講／簡報內容</strong><span>來源直接支持的觀點與數字。</span></li>
+<li><strong>整理與歸納</strong><span>將演講內容重新組織後的摘要。</span></li>
+<li><strong>精算延伸觀察</strong><span>從壽險資產負債管理角度提出的分析。</span></li>
+</ol></div></section>
+<section class="content-section" data-title="圖表總覽" id="section-charts"><div class="section-heading"><span class="section-index">視覺</span><h2>圖表總覽</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body">
+<p>本節整理演講中的重要數據與關係圖。圖表呈現可辨識的數值與趨勢，相關背景與解讀另以文字補充。</p>
+<div class="chart-grid">
+<div class="chart-panel"><div class="chart-head"><div><h3>荷姆茲與曼德海峽：能源供給傳導路徑</h3><p class="chart-note">能源供給受阻時的傳導關係；非比例示意圖</p></div></div>
+<div class="chart-scroll"><svg aria-label="荷姆茲海峽影響波斯灣原油出口，曼德海峽影響紅海航運，能源供給受阻會傳導至油價、運輸與物價" class="chart-svg" role="img" viewbox="0 0 620 220">
+<rect fill="#58a6b8" height="95" opacity=".18" rx="12" stroke="var(--chart-blue)" width="150" x="12" y="48"></rect><text class="value" x="30" y="80">波斯灣產油區</text><text x="30" y="106">原油與 LNG</text><path d="M162 95 L230 95" stroke="var(--chart-blue)" stroke-width="4"></path><path d="M218 85 L230 95 L218 105" fill="none" stroke="var(--chart-blue)" stroke-width="4"></path><rect fill="#d39b45" height="95" opacity=".18" rx="12" stroke="var(--chart-amber)" width="150" x="230" y="48"></rect><text class="value" x="250" y="80">荷姆茲海峽</text><text x="250" y="106">油氣出口瓶頸</text><path d="M380 95 L448 95" stroke="var(--chart-blue)" stroke-width="4"></path><path d="M436 85 L448 95 L436 105" fill="none" stroke="var(--chart-blue)" stroke-width="4"></path><rect fill="#b85b61" height="95" opacity=".12" rx="12" stroke="var(--chart-red)" width="160" x="448" y="48"></rect><text class="value" x="465" y="80">全球能源市場</text><text x="465" y="106">油價／運輸成本</text><text x="30" y="185">曼德海峽：紅海航運替代路線受阻，增加繞行與運輸時間</text></svg></div><div class="chart-mobile"><div class="mobile-flow"><div class="mobile-flow-step"><span class="mobile-flow-no">01</span><div><strong>波斯灣產油區</strong><p>原油與 LNG 供給</p></div></div><div class="mobile-flow-step"><span class="mobile-flow-no">02</span><div><strong>荷姆茲海峽</strong><p>油氣出口瓶頸</p></div></div><div class="mobile-flow-step"><span class="mobile-flow-no">03</span><div><strong>全球能源市場</strong><p>油價與運輸成本</p></div></div></div><p class="mobile-chart-note">曼德海峽受阻會影響紅海替代航線，增加繞行與運輸時間。</p></div><p class="chart-caption">簡報列示 2026 年平均油價 96 美元／桶、較 2025 年上升 41%；IMF、EIU 假設 2027 年油價回落至約 87 美元，但傳導有時間落差。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>美國期中選舉：油價到選民感受的傳導鏈</h3><p class="chart-note">簡報第 5 頁；流程圖將數據與政策機制串起來</p></div></div>
+<div class="flowline"><div class="flow-step"><b>中東衝突</b>2 月開戰</div><div class="flow-step"><b>油價飆漲</b>汽油自開戰以來漲幅近 5 成</div><div class="flow-step"><b>物價回升</b>9 月 CPI 年增 3.7%</div><div class="flow-step"><b>選民反彈</b>約 9 成視生活成本為投票關鍵</div></div><p class="chart-caption">簡報另提及拜登任期末通膨曾回落至 2.9%；此處保留來源時點與比較脈絡，不把不同月份數字當成同一時間序列。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>美國市場單日市值減少：歷次衝擊比較</h3><p class="chart-note">那斯達克綜合指數單日市值減少金額，兆美元（簡報第 6 頁）</p></div></div>
+<div class="chart-scroll"><svg aria-label="2026年11月5日估計2.49兆美元，2026年6月5日1.87兆美元，2025年4月3日1.74兆美元，2025年4月4日1.58兆美元，2020年3月16日1.46兆美元" class="chart-svg" role="img" viewbox="0 0 620 260">
+<g><text x="8" y="43">2026/11/5</text><rect class="bar" height="25" rx="5" width="360" x="130" y="25"></rect><text class="value" x="500" y="44">2.49</text><text x="8" y="83">2026/6/5</text><rect class="bar alt" height="25" rx="5" width="271" x="130" y="65"></rect><text class="value" x="410" y="84">1.87</text><text x="8" y="123">2025/4/3</text><rect class="bar alt" height="25" rx="5" width="252" x="130" y="105"></rect><text class="value" x="391" y="124">1.74</text><text x="8" y="163">2025/4/4</text><rect class="bar alt" height="25" rx="5" width="229" x="130" y="145"></rect><text class="value" x="368" y="164">1.58</text><text x="8" y="203">2020/3/16</text><rect class="bar alt" height="25" rx="5" width="212" x="130" y="185"></rect><text class="value" x="351" y="204">1.46</text></g></svg></div><div class="chart-mobile"><div class="mobile-data-list"><div class="mobile-data-item"><div class="mobile-data-top"><span>2026/11/5</span><strong>2.49 兆美元</strong></div><div class="mobile-track"><i style="width:100.0%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>2026/6/5</span><strong>1.87 兆美元</strong></div><div class="mobile-track"><i style="width:75.1%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>2025/4/3</span><strong>1.74 兆美元</strong></div><div class="mobile-track"><i style="width:69.9%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>2025/4/4</span><strong>1.58 兆美元</strong></div><div class="mobile-track"><i style="width:63.5%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>2020/3/16</span><strong>1.46 兆美元</strong></div><div class="mobile-track"><i style="width:58.6%"></i></div></div></div></div><p class="chart-caption">簡報指出 2026/11/5 市值減少創紀錄；這些是不同事件日的估計值，不代表同一市場條件下的可比損失率。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>2027 全球三種情境：成長與貿易的分化</h3><p class="chart-note">簡報第 15 頁；全球 GDP 與全球貿易成長預測（%）</p></div></div>
+<div class="chart-scroll"><svg aria-label="基準情境全球GDP成長3.4%、全球貿易成長4.1%；悲觀情境GDP成長2.9%、全球貿易成長5.2%；樂觀情境簡報未列預測數值" class="chart-svg" role="img" viewbox="0 0 620 245">
+<text x="8" y="48">基準 GDP</text><rect class="bar" height="24" rx="5" width="210" x="125" y="28"></rect><text class="value" x="345" y="47">3.4%</text><text x="8" y="88">基準貿易</text><rect class="bar alt" height="24" rx="5" width="253" x="125" y="68"></rect><text class="value" x="388" y="87">4.1%</text><text x="8" y="148">悲觀 GDP</text><rect fill="var(--chart-red)" height="24" rx="5" width="179" x="125" y="128"></rect><text class="value" x="314" y="147">2.9%</text><text x="8" y="188">悲觀貿易</text><rect fill="var(--chart-red)" height="24" opacity=".72" rx="5" width="320" x="125" y="168"></rect><text class="value" x="455" y="187">5.2%</text><text x="8" y="228">樂觀情境</text><text class="value" x="125" y="228">原簡報未列數值（AI 強勁回報）</text></svg></div><div class="chart-mobile"><div class="mobile-scenario-grid"><div class="mobile-scenario"><span>基準情境</span><div class="mobile-pair"><b>GDP</b><strong>3.4%</strong></div><div class="mobile-pair"><b>全球貿易</b><strong>4.1%</strong></div></div><div class="mobile-scenario is-caution"><span>悲觀情境</span><div class="mobile-pair"><b>GDP</b><strong>2.9%</strong></div><div class="mobile-pair"><b>全球貿易</b><strong>5.2%</strong></div></div><div class="mobile-scenario is-muted"><span>樂觀情境</span><p>AI 強勁回報；原簡報未列數值。</p></div></div></div><p class="chart-caption">悲觀情境假設衝突延至 2027 年 6 月、油價高點 130 美元；樂觀情境以 AI 強勁回報為假設。基準情境以海峽重開為前提。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>AI 投資的雙重潛力：生產力與研發</h3><p class="chart-note">AI 對生產效率與研發創新的兩種影響</p></div></div>
+<div class="flowline"><div class="flow-step"><b>提升生產效率</b>通用技術（GPTs）擴散至整體經濟，帶動互補創新</div><div class="flow-step"><b>加速研發創新</b>改變發明方法、研究實驗室與演算法</div></div><p class="chart-caption">兩種潛力都需要資本投入、企業導入與互補性基礎建設，才能轉成實際經濟效益。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>AI 資本循環風險：資金在供應鏈內循環</h3><p class="chart-note">供應商投資下游客戶、下游客戶再採購供應商產品；搭配 BIS 投資比例圖</p></div></div>
+<div class="flowline"><div class="flow-step"><b>晶片／雲端供應商</b>投資 AI 客戶</div><div class="flow-step"><b>AI 客戶</b>採購伺服器、雲端與晶片</div><div class="flow-step"><b>供應商營收</b>部分回流自自身投資</div></div><p class="chart-caption">搭配下方 55.2% 與 46.4% 的 BIS 統計，可觀察投資與供應鏈關係的重疊。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>2027 台灣 GDP 成長率預測比較</h3><p class="chart-note">簡報第 25 頁；四家機構發布值（%）</p></div></div>
+<div class="chart-scroll"><svg aria-label="台經院6.45%、主計總處6.04%、中經院5.97%、中央銀行5.82%" class="chart-svg" role="img" viewbox="0 0 620 220">
+<g><text x="8" y="43">台經院</text><rect class="bar" height="25" rx="5" width="390" x="125" y="25"></rect><text class="value" x="525" y="44">6.45%</text><text x="8" y="83">主計總處</text><rect class="bar alt" height="25" rx="5" width="365" x="125" y="65"></rect><text class="value" x="500" y="84">6.04%</text><text x="8" y="123">中經院</text><rect class="bar alt" height="25" rx="5" width="361" x="125" y="105"></rect><text class="value" x="496" y="124">5.97%</text><text x="8" y="163">中央銀行</text><rect class="bar alt" height="25" rx="5" width="352" x="125" y="145"></rect><text class="value" x="487" y="164">5.82%</text></g></svg></div><div class="chart-mobile"><div class="mobile-data-list"><div class="mobile-data-item"><div class="mobile-data-top"><span>台經院</span><strong>6.45%</strong></div><div class="mobile-track"><i style="width:100.0%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>主計總處</span><strong>6.04%</strong></div><div class="mobile-track"><i style="width:93.6%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>中經院</span><strong>5.97%</strong></div><div class="mobile-track"><i style="width:92.6%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>中央銀行</span><strong>5.82%</strong></div><div class="mobile-track"><i style="width:90.2%"></i></div></div></div></div><p class="chart-caption">這張圖保留機構間差距，與季度成長路徑圖互補；兩者呈現不同層次的 GDP 指標，不應混為同一統計口徑。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>新台幣走勢與外資匯出：壓力來源拆解</h3><p class="chart-note">簡報第 12 頁的因果結構示意</p></div></div>
+<div class="flowline"><div class="flow-step"><b>美元走強</b>聯準會升息與中東風險推升美元需求</div><div class="flow-step"><b>外資匯出</b>賣出台股後資金匯出</div><div class="flow-step"><b>避險比例調整</b>壽險業避險需求變化</div><div class="flow-step"><b>新台幣承壓</b>順差與匯率未必同步</div></div><p class="chart-caption">簡報列示台幣年初至 11/25 貶值 5.1%，並指出韓元升值 7.1%、人民幣升值 4.7%。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>2026 年全球成長貢獻：少數經濟體撐起成長</h3><p class="chart-note">PPP 加權貢獻百分點；正負貢獻分開呈現（簡報第 1 頁）</p></div></div>
+<div class="chart-scroll"><svg aria-label="2026全球成長貢獻，正貢獻中國0.89、印度0.60、美國0.34、印尼0.13、台灣0.12、越南0.08、埃及0.06、韓國0.05；負貢獻伊朗負0.06、伊拉克負0.04、沙烏地負0.04、卡達負0.02" class="chart-svg" role="img" viewbox="0 0 620 310">
+<line class="axis" x1="170" x2="170" y1="18" y2="286"></line><g class="value"><text x="10" y="43">中國</text><rect class="bar" height="23" rx="5" width="356" x="170" y="25"></rect><text x="535" y="43">+0.89</text><text x="10" y="75">印度</text><rect class="bar" height="23" rx="5" width="240" x="170" y="57"></rect><text x="419" y="75">+0.60</text><text x="10" y="107">美國</text><rect class="bar alt" height="23" rx="5" width="136" x="170" y="89"></rect><text x="315" y="107">+0.34</text><text x="10" y="139">印尼</text><rect class="bar alt" height="23" rx="5" width="52" x="170" y="121"></rect><text x="231" y="139">+0.13</text><text x="10" y="171">台灣</text><rect class="bar alt" height="23" rx="5" width="48" x="170" y="153"></rect><text x="227" y="171">+0.12</text><text x="10" y="203">越南</text><rect class="bar alt" height="23" rx="5" width="32" x="170" y="185"></rect><text x="211" y="203">+0.08</text><text x="10" y="235">埃及／韓國</text><rect class="bar alt" height="23" rx="5" width="24" x="170" y="217"></rect><text x="203" y="235">+0.06／+0.05</text><text x="10" y="267">能源受阻國</text><rect fill="var(--chart-red)" height="23" rx="5" width="24" x="146" y="249"></rect><text x="180" y="267">−0.06 至 −0.02</text></g></svg></div><div class="chart-mobile">
+<div class="mobile-contribution-group">
+<h4>正向貢獻</h4>
+<div class="mobile-data-list">
+<div class="mobile-data-item"><div class="mobile-data-top"><span>中國</span><strong>+0.89</strong></div><div class="mobile-track"><i style="width:100%"></i></div></div>
+<div class="mobile-data-item"><div class="mobile-data-top"><span>印度</span><strong>+0.60</strong></div><div class="mobile-track"><i style="width:67.4%"></i></div></div>
+<div class="mobile-data-item"><div class="mobile-data-top"><span>美國</span><strong>+0.34</strong></div><div class="mobile-track"><i style="width:38.2%"></i></div></div>
+<div class="mobile-data-item"><div class="mobile-data-top"><span>印尼</span><strong>+0.13</strong></div><div class="mobile-track"><i style="width:14.6%"></i></div></div>
+<div class="mobile-data-item"><div class="mobile-data-top"><span>台灣</span><strong>+0.12</strong></div><div class="mobile-track"><i style="width:13.5%"></i></div></div>
+<div class="mobile-data-item"><div class="mobile-data-top"><span>越南</span><strong>+0.08</strong></div><div class="mobile-track"><i style="width:9%"></i></div></div>
+<div class="mobile-data-item"><div class="mobile-data-top"><span>埃及／韓國</span><strong>+0.06／+0.05</strong></div></div>
+</div></div>
+<div class="mobile-contribution-group negative"><h4>負向貢獻</h4><p>伊朗、伊拉克、沙烏地及卡達：−0.06 至 −0.02 個百分點</p></div>
+</div><p class="chart-caption">全球成長 3.1%；圖中正負貢獻依簡報列示。負貢獻國家包括伊朗、伊拉克、沙烏地及卡達。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>技術轉型：從發明到生產力擴散</h3><p class="chart-note">轉型期間與資本深化對經濟成長累計貢獻（百分點；簡報第 3 頁）</p></div></div>
+<div class="chart-scroll"><svg aria-label="蒸汽動力150年、14百分點；電力42年、2百分點；資訊科技38年、18.5百分點；AI約18年、約15百分點" class="chart-svg" role="img" viewbox="0 0 620 270">
+<line class="axis" x1="145" x2="145" y1="20" y2="235"></line><g><text x="8" y="55">蒸汽動力</text><rect class="bar alt" height="26" rx="5" width="330" x="145" y="34"></rect><text class="value" x="486" y="54">150 年</text><text x="8" y="105">電力</text><rect class="bar alt" height="26" rx="5" width="92" x="145" y="84"></rect><text class="value" x="248" y="104">42 年</text><text x="8" y="155">資訊科技</text><rect class="bar alt" height="26" rx="5" width="84" x="145" y="134"></rect><text class="value" x="240" y="154">38 年</text><text x="8" y="205">AI</text><rect class="bar" height="26" rx="5" width="40" x="145" y="184"></rect><text class="value" x="196" y="204">約 18 年</text></g><text x="360" y="90">累計成長貢獻</text><text class="value" x="360" y="118">蒸汽 14｜電力 2</text><text class="value" x="360" y="146">資訊科技 18.5</text><text class="value" x="360" y="174">AI 約 15</text></svg></div><div class="chart-mobile"><div class="mobile-two-metric"><div class="mobile-metric-group"><h4>技術轉型期間</h4><div class="mobile-data-list"><div class="mobile-data-item"><div class="mobile-data-top"><span>蒸汽動力</span><strong>150 年</strong></div><div class="mobile-track"><i style="width:100.0%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>電力</span><strong>42 年</strong></div><div class="mobile-track"><i style="width:28.0%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>資訊科技</span><strong>38 年</strong></div><div class="mobile-track"><i style="width:25.3%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>AI</span><strong>約 18 年</strong></div><div class="mobile-track"><i style="width:12.0%"></i></div></div></div></div><div class="mobile-metric-group"><h4>累計成長貢獻</h4><div class="mobile-stat-grid"><div class="mobile-stat"><span>蒸汽動力</span><strong>14</strong><small>百分點</small></div><div class="mobile-stat"><span>電力</span><strong>2</strong><small>百分點</small></div><div class="mobile-stat"><span>資訊科技</span><strong>18.5</strong><small>百分點</small></div><div class="mobile-stat"><span>AI</span><strong>約 15</strong><small>百分點</small></div></div></div></div></div><p class="chart-caption">圖形分開呈現轉型年數與成長貢獻，避免把兩種不同單位混在同一座標軸；AI 數字為簡報估計。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>能源與 AI 的四種經濟體位置</h3><p class="chart-note">依能源進出口與 AI 需求敏感度分類；數值為簡報列示之 2026 成長估計（第 4 頁）</p></div></div>
+<div class="chart-scroll"><svg aria-label="能源進口與AI需求高：台灣10.7%、韓國3.3%；能源出口與AI需求高：美國2.3%；能源進口與AI需求低：歐元區1.1%；能源出口與AI需求低：俄羅斯0.9%、沙烏地負3.3%" class="chart-svg" role="img" viewbox="0 0 620 340">
+<rect fill="#58a6b8" height="125" opacity=".12" width="255" x="45" y="24"></rect><rect fill="#568b79" height="125" opacity=".12" width="255" x="300" y="24"></rect><rect fill="#d39b45" height="125" opacity=".12" width="255" x="45" y="149"></rect><rect fill="#b85b61" height="125" opacity=".10" width="255" x="300" y="149"></rect><line class="axis" x1="300" x2="300" y1="18" y2="280"></line><line class="axis" x1="38" x2="562" y1="149" y2="149"></line><text x="55" y="48">能源進口 × AI 需求高</text><text class="value" x="60" y="83">台灣 10.7%</text><text class="value" x="60" y="112">韓國 3.3%</text><text x="315" y="48">能源出口 × AI 需求高</text><text class="value" x="320" y="83">美國 2.3%</text><text x="55" y="177">能源進口 × AI 需求低</text><text class="value" x="60" y="212">歐元區 1.1%</text><text x="315" y="177">能源出口 × AI 需求低</text><text class="value" x="320" y="212">俄羅斯 0.9%</text><text class="value" x="320" y="241">沙烏地 −3.3%</text><text x="190" y="310">能源進口</text><text x="405" y="310">能源出口</text></svg></div><div class="chart-mobile"><div class="mobile-quadrants"><div class="mobile-quadrant"><span>能源進口 × AI 需求高</span><strong>台灣 10.7%</strong><p>韓國 3.3%</p></div><div class="mobile-quadrant"><span>能源出口 × AI 需求高</span><strong>美國 2.3%</strong></div><div class="mobile-quadrant"><span>能源進口 × AI 需求低</span><strong>歐元區 1.1%</strong></div><div class="mobile-quadrant"><span>能源出口 × AI 需求低</span><strong>俄羅斯 0.9%</strong><p>沙烏地 −3.3%</p></div></div></div><p class="chart-caption">這是簡報的分類框架，不是對所有產業競爭力的完整評比。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>主要經濟體公債殖利率</h3><p class="chart-note">2026 年 6 月中旬，簡報整理值（第 11 頁；%）</p></div></div>
+<div class="chart-scroll"><svg aria-label="澳洲4.92%，英國4.91%，美國4.53%，日本2.67%，中國1.74%" class="chart-svg" role="img" viewbox="0 0 620 250">
+<g><text x="10" y="43">澳洲</text><rect class="bar" height="25" rx="5" width="370" x="95" y="25"></rect><text class="value" x="476" y="44">4.92%</text><text x="10" y="83">英國</text><rect class="bar" height="25" rx="5" width="369" x="95" y="65"></rect><text class="value" x="475" y="84">4.91%</text><text x="10" y="123">美國</text><rect class="bar alt" height="25" rx="5" width="341" x="95" y="105"></rect><text class="value" x="447" y="124">4.53%</text><text x="10" y="163">日本</text><rect class="bar alt" height="25" rx="5" width="201" x="95" y="145"></rect><text class="value" x="307" y="164">2.67%</text><text x="10" y="203">中國</text><rect class="bar alt" height="25" rx="5" width="131" x="95" y="185"></rect><text class="value" x="237" y="204">1.74%</text></g></svg></div><div class="chart-mobile"><div class="mobile-data-list"><div class="mobile-data-item"><div class="mobile-data-top"><span>澳洲</span><strong>4.92%</strong></div><div class="mobile-track"><i style="width:100.0%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>英國</span><strong>4.91%</strong></div><div class="mobile-track"><i style="width:99.8%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>美國</span><strong>4.53%</strong></div><div class="mobile-track"><i style="width:92.1%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>日本</span><strong>2.67%</strong></div><div class="mobile-track"><i style="width:54.3%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>中國</span><strong>1.74%</strong></div><div class="mobile-track"><i style="width:35.4%"></i></div></div></div></div><p class="chart-caption">殖利率高檔原因包含財政赤字、企業發債需求、期限溢酬與市場評價壓力；各國口徑與債券期限仍應以原始資料核對。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>全球經濟成長預測：2027 年回升靠新興市場</h3><p class="chart-note">IMF 10 月 PPP 加權預測；單位 %（簡報第 14 頁）</p></div></div>
+<div class="chart-scroll"><svg aria-label="全球2025 3.5、2026 3.1、2027 3.4；主要經濟體2.0、2.1、1.8；新興市場及開發中經濟體4.5、3.7、4.4" class="chart-svg" role="img" viewbox="0 0 620 290">
+<g><text x="8" y="54">全球</text><rect class="bar" height="22" width="175" x="145" y="30"></rect><rect class="bar alt" height="22" width="155" x="145" y="56"></rect><rect class="bar" height="22" width="170" x="145" y="82"></rect><text class="value" x="330" y="48">3.5</text><text class="value" x="310" y="74">3.1</text><text class="value" x="325" y="100">3.4</text><text x="8" y="150">主要經濟體</text><rect class="bar" height="22" width="100" x="145" y="126"></rect><rect class="bar alt" height="22" width="105" x="145" y="152"></rect><rect class="bar" height="22" width="90" x="145" y="178"></rect><text class="value" x="255" y="144">2.0</text><text class="value" x="260" y="170">2.1</text><text class="value" x="245" y="196">1.8</text><text x="8" y="246">新興市場</text><rect class="bar" height="18" width="225" x="360" y="222"></rect><rect class="bar alt" height="18" width="185" x="360" y="244"></rect><rect class="bar" height="18" width="220" x="360" y="266"></rect><text class="value" x="590" y="237">4.5</text><text class="value" x="550" y="259">3.7</text><text class="value" x="585" y="281">4.4</text></g></svg></div><div class="chart-mobile"><div class="mobile-year-grid"><div class="mobile-year-head"><span>經濟體</span><b>2025</b><b>2026</b><b>2027</b></div><div class="mobile-year-row"><strong>全球</strong><span>3.5%</span><span>3.1%</span><span class="is-highlight">3.4%</span></div><div class="mobile-year-row"><strong>主要經濟體</strong><span>2.0%</span><span>2.1%</span><span class="is-highlight">1.8%</span></div><div class="mobile-year-row"><strong>新興市場</strong><span>4.5%</span><span>3.7%</span><span class="is-highlight">4.4%</span></div></div></div><p class="chart-caption">順序：2025、2026、2027。簡報強調 2027 全球成長回升主要來自新興市場反彈，而非主要經濟體全面轉強。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>2027 政策利率：各國路徑分歧</h3><p class="chart-note">2026 年 9 月實績與 EIU 預期本輪高點（簡報第 20 頁；%）</p></div></div>
+<div class="chart-scroll"><svg aria-label="美國4.0至4.25、英國3.75至4.25、韓國3.0至3.75、歐元區2.5至2.75、台灣2.0至2.0、日本1.25至1.75" class="chart-svg" role="img" viewbox="0 0 620 300">
+<g><text x="8" y="45">美國</text><rect class="bar alt" height="25" width="240" x="100" y="25"></rect><rect class="bar" height="25" width="15" x="355" y="25"></rect><text class="value" x="380" y="44">4.00–4.25</text><text x="8" y="88">英國</text><rect class="bar alt" height="25" width="225" x="100" y="68"></rect><rect class="bar" height="25" width="30" x="340" y="68"></rect><text class="value" x="380" y="87">3.75–4.25</text><text x="8" y="131">韓國</text><rect class="bar alt" height="25" width="180" x="100" y="111"></rect><rect class="bar" height="25" width="45" x="295" y="111"></rect><text class="value" x="350" y="130">3.00–3.75</text><text x="8" y="174">歐元區</text><rect class="bar alt" height="25" width="150" x="100" y="154"></rect><rect class="bar" height="25" width="15" x="265" y="154"></rect><text class="value" x="295" y="173">2.50–2.75</text><text x="8" y="217">台灣</text><rect class="bar alt" height="25" width="120" x="100" y="197"></rect><text class="value" x="235" y="216">2.00（維持）</text><text x="8" y="260">日本</text><rect class="bar alt" height="25" width="75" x="100" y="240"></rect><rect class="bar" height="25" width="30" x="190" y="240"></rect><text class="value" x="235" y="259">1.25–1.75</text></g></svg></div><div class="chart-mobile"><div class="mobile-stat-grid"><div class="mobile-stat"><span>美國</span><strong>4.00–4.25%</strong><small>本輪高點預期</small></div><div class="mobile-stat"><span>英國</span><strong>3.75–4.25%</strong><small>本輪高點預期</small></div><div class="mobile-stat"><span>韓國</span><strong>3.00–3.75%</strong><small>本輪高點預期</small></div><div class="mobile-stat"><span>歐元區</span><strong>2.50–2.75%</strong><small>本輪高點預期</small></div><div class="mobile-stat"><span>台灣</span><strong>2.00%</strong><small>維持</small></div><div class="mobile-stat"><span>日本</span><strong>1.25–1.75%</strong><small>本輪高點預期</small></div></div></div><p class="chart-caption">深色延伸段代表簡報預期高點區間，不代表利率一定會走到該水準；美國為政策利率區間、歐元區為存款利率、台灣為重貼現率。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>新台幣匯率：出口順差與匯率走勢背離</h3><p class="chart-note">年初至 2026/11/25；簡報第 12 頁</p></div></div>
+<div class="metric-card"><small>出口賺進美元</small><strong>22.0%</strong><p>2026 年經常帳順差占 GDP（IMF 估計）</p></div><div class="metric-card"><small>新台幣對美元</small><strong>−5.1%</strong><p>年初至 11/25；收 33.13 元、貶 33 元（簡報原文數值）</p></div>
+<div class="chart-scroll"><svg aria-label="對美元升貶幅：韓元升值7.1%，人民幣升值4.7%，新台幣貶值5.1%" class="chart-svg" role="img" viewbox="0 0 620 145"><line class="axis" x1="310" x2="310" y1="12" y2="122"></line><text x="8" y="38">韓元</text><rect fill="var(--chart-green)" height="22" rx="5" width="220" x="310" y="20"></rect><text class="value" x="540" y="38">+7.1%</text><text x="8" y="78">人民幣</text><rect fill="var(--chart-green)" height="22" rx="5" width="145" x="310" y="60"></rect><text class="value" x="465" y="78">+4.7%</text><text x="8" y="118">新台幣</text><rect fill="var(--chart-red)" height="22" rx="5" width="158" x="152" y="100"></rect><text class="value" x="95" y="118">−5.1%</text></svg></div><div class="chart-mobile"><div class="mobile-fx-grid"><div class="mobile-fx-card positive"><span>韓元</span><strong>+7.1%</strong><small>對美元升值</small></div><div class="mobile-fx-card positive"><span>人民幣</span><strong>+4.7%</strong><small>對美元升值</small></div><div class="mobile-fx-card negative"><span>新台幣</span><strong>−5.1%</strong><small>對美元貶值</small></div></div></div><p class="chart-caption">簡報另列 10 月淨匯出 65 億美元、11/25 再賣超 1,237 億元；此處依原簡報呈現，並非即時匯率。</p></div>
+<div class="chart-panel"><div class="chart-head"><div><h3>AI 投資資金循環：供應商也是客戶</h3><p class="chart-note">BIS 2021–2025 年統計，簡報第 16 頁</p></div></div>
+<div class="flowline"><div class="flow-step"><b>供應商投資</b>晶片、雲端業者投資下游 AI 客戶</div><div class="flow-step"><b>客戶採購</b>下游客戶再用資金購買供應商產品</div><div class="flow-step"><b>營收回流</b>部分供應商營收來自自己的投資</div></div>
+<div class="chart-scroll"><svg aria-label="AI企業獲得投資的55.2%來自其他AI企業，46.4%同時有供應關係" class="chart-svg" role="img" viewbox="0 0 620 160"><text x="8" y="35">投資來自其他 AI 企業</text><rect class="bar" height="28" rx="5" width="276" x="220" y="16"></rect><text class="value" x="505" y="36">55.2%</text><text x="8" y="93">投資者同時為供應商</text><rect class="bar alt" height="28" rx="5" width="232" x="220" y="74"></rect><text class="value" x="462" y="94">46.4%</text></svg></div><div class="chart-mobile"><div class="mobile-stat-grid"><div class="mobile-stat"><span>投資來自其他 AI 企業</span><strong>55.2%</strong><small>BIS 2021–2025</small></div><div class="mobile-stat"><span>投資者同時為供應商</span><strong>46.4%</strong><small>BIS 2021–2025</small></div></div></div><p class="chart-caption">這是投資與採購關係的重疊現象，不代表所有相關營收都是虛假；重點是辨識終端需求與自由現金流能否支撐投資。</p></div></div></div></section>
+<section class="content-section" data-title="一、整場演講的核心結論" id="section-2"><div class="section-heading"><span class="section-index">02</span><h2>一、整場演講的核心結論</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><ul>
 <li>AI 的短期投資熱潮，不等於 AI 的長期經濟價值；真正的生產力提升必須發生在應用端。</li>
 <li>2027 年全球經濟預期仍有成長，但成長動能可能較 2026 年溫和。</li>
 <li>美國政治變化、國會制衡及政策執行能力，是 2027 年的重要不確定因素。</li>
 <li>全球利率不容易快速下降；政府債務、企業融資需求及通膨壓力均可能影響利率。</li>
 <li>台灣經濟高度依賴 AI 供應鏈；2027 年仍有成長，但需注意 2028 年以後 AI 投資能否延續。</li>
-</ul></div></section><section class="content-section" id="section-3" data-title="二、2026 年全球經濟回顧：能源與 AI"><div class="section-heading"><span class="section-index">03</span><h2>二、2026 年全球經濟回顧：能源與 AI</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><h3>2.1 能源價格重新成為經濟變數</h3>
+</ul></div></section><section class="content-section" data-title="二、2026 年全球經濟回顧：能源與 AI" id="section-3"><div class="section-heading"><span class="section-index">03</span><h2>二、2026 年全球經濟回顧：能源與 AI</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><h3>2.1 能源價格重新成為經濟變數</h3>
 <p>演講指出，能源價格上升不只影響能源產業，也會透過汽油、柴油、航空、工業及農業機械等用途，推升運輸與生產成本，最後影響民生物價及家庭實質購買力。</p>
 <p>因此，美國雖是能源生產大國，仍可能受到油價上漲衝擊；選民對物價的感受，往往比股市表現更直接。</p>
 <h3>2.2 AI：伺服器熱潮不等於生產力已經實現</h3>
@@ -169,13 +449,15 @@ body.dark .scenario-output,body.dark .callout{background:#203443}
 <p>演講的核心提醒是：應觀察 AI 能否協助企業創造收入、降低成本及提高生產力，而非只看上游硬體投資。AI 伺服器投資熱潮與 AI 長期經濟價值，兩者不能直接畫上等號。</p>
 <h3>2.3 AI 與能源：各國相對優勢</h3>
 <div class="table-wrap"><table><thead><tr><th>國家／地區</th><th>AI 產業優勢</th><th>能源條件</th><th>演講中的定位</th></tr></thead><tbody><tr><td>美國</td><td>強</td><td>相對有利</td><td>AI 與能源兩方面均具優勢</td></tr><tr><td>台灣</td><td>強</td><td>需要進口能源</td><td>受惠 AI，但能源進口依賴是風險</td></tr><tr><td>韓國</td><td>強</td><td>需要進口能源</td><td>具科技產業優勢，但能源依賴度高</td></tr><tr><td>歐洲</td><td>相對弱</td><td>受能源成本影響</td><td>能源及產業競爭力面臨壓力</td></tr></tbody></table></div>
-<p>此分類是演講用來比較各經濟體相對位置的分析框架，不宜解讀為對各國所有產業競爭力的完整評價。</p></div></section><section class="content-section" id="section-4" data-title="三、美國政治變化與金融市場"><div class="section-heading"><span class="section-index">04</span><h2>三、美國政治變化與金融市場</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><h3>3.1 美國選舉結果的經濟意義</h3>
+<p>此分類是演講用來比較各經濟體相對位置的分析框架，不宜解讀為對各國所有產業競爭力的完整評價。</p></div>
+</section><section class="content-section" data-title="三、美國政治變化與金融市場" id="section-4"><div class="section-heading"><span class="section-index">04</span><h2>三、美國政治變化與金融市場</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><h3>3.1 美國選舉結果的經濟意義</h3>
 <p>講者強調，美國選舉不只是政黨勝負，也會改變政策執行能力。總統掌握行政權，國會掌握立法、預算及調查監督權，總統另有法案否決權。行政與立法相互制衡，可能使政策推動及市場預期出現變化。</p>
 <div class="table-wrap"><table><thead><tr><th>政策方向</th><th>可能影響</th></tr></thead><tbody><tr><td>AI 產業政策</td><td>政府支持方向及產業政策可能改變</td></tr><tr><td>虛擬貨幣</td><td>監管及政策支持可能轉變</td></tr><tr><td>移民政策</td><td>勞動力供給及產業成本</td></tr><tr><td>能源政策</td><td>能源供給與價格</td></tr><tr><td>關稅政策</td><td>全球供應鏈及貿易成本</td></tr></tbody></table></div>
 <h3>3.2 聯準會主席更替與政府債務</h3>
 <p>演講討論未來聯準會主席人選及其政策理念，並指出科技與 AI 帶來的生產力提升，可能有助於降低通膨壓力。不過，政府債務及利息支出使升息具有財政成本。</p>
 <div class="table-wrap"><table><thead><tr><th>簡報／逐字稿提及的指標</th><th>數值</th><th>解讀</th></tr></thead><tbody><tr><td>美國政府債務／GDP</td><td>約 130%</td><td>政府債務負擔高</td></tr><tr><td>日本政府債務／GDP</td><td>約 260%</td><td>債務及利息支出壓力顯著</td></tr><tr><td>日本財政支出中的利息</td><td>約四分之一</td><td>利率變動對財政影響大</td></tr></tbody></table></div>
-<p>上述為演講中引用的概略數字，統計年度、政府債務定義及利息支出分母未在現有逐字稿中完整辨識，如需正式引用，應回查原始簡報或官方統計。</p></div></section><section class="content-section" id="section-5" data-title="四、2027 年全球與台灣經濟展望"><div class="section-heading"><span class="section-index">05</span><h2>四、2027 年全球與台灣經濟展望</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><h3>4.1 全球經濟情境</h3>
+<p>上述為演講中引用的概略數字，統計年度、政府債務定義及利息支出分母未在現有逐字稿中完整辨識，如需正式引用，應回查原始簡報或官方統計。</p></div>
+</section><section class="content-section" data-title="四、2027 年全球與台灣經濟展望" id="section-5"><div class="section-heading"><span class="section-index">05</span><h2>四、2027 年全球與台灣經濟展望</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><h3>4.1 全球經濟情境</h3>
 <div class="table-wrap"><table><thead><tr><th>情境</th><th>主要假設</th><th>全球經濟成長預測</th></tr></thead><tbody><tr><td>悲觀</td><td>中東衝突持續、能源價格上升</td><td>約 2.9%</td></tr><tr><td>基準</td><td>中東局勢改善、AI 表現普通</td><td>約 3.4%</td></tr><tr><td>樂觀</td><td>AI 投資及應用表現優於預期</td><td>高於 3.4%</td></tr></tbody></table></div>
 <p>以上數字依語音辨識逐字稿整理，應以原始投影片確認後再作正式引用。</p>
 <h3>4.2 2027 年兩個重要變數</h3>
@@ -185,17 +467,83 @@ body.dark .scenario-output,body.dark .callout{background:#203443}
 <p>簡報第 25 頁標題為「2027 台灣－高基期下的 6%」，列出以下機構預測：</p>
 <div class="table-wrap"><table><thead><tr><th>機構</th><th>2027 年經濟成長率預測</th></tr></thead><tbody><tr><td>台經院</td><td>6.45%</td></tr><tr><td>主計總處</td><td>6.04%</td></tr><tr><td>中經院</td><td>5.97%</td></tr><tr><td>中央銀行</td><td>5.82%</td></tr></tbody></table></div>
 <p>簡報中的季度經濟成長率（26Q3 為概估，26Q4 起為預測）：</p>
+<div class="chart-panel">
+<div class="chart-head"><div><h3>台灣季度經濟成長率路徑</h3><p class="chart-note">26Q1–27Q4；26Q3 為概估，26Q4 起為預測（%）</p></div></div>
+<div class="chart-scroll"><svg aria-label="季度經濟成長率折線圖，26Q1 15.43，26Q2 12.93，26Q3 14.36，26Q4 7.35，27Q1 5.83，27Q2 6.85，27Q3 6.05，27Q4 7.02" class="chart-svg" role="img" viewbox="0 0 680 260">
+<line class="axis" x1="48" x2="48" y1="24" y2="215"></line><line class="axis" x1="48" x2="650" y1="215" y2="215"></line>
+<g><line class="axis" x1="48" x2="650" y1="54" y2="54"></line><text x="10" y="58">15%</text><line class="axis" x1="48" x2="650" y1="108" y2="108"></line><text x="10" y="112">10%</text><line class="axis" x1="48" x2="650" y1="162" y2="162"></line><text x="16" y="166">5%</text></g>
+<polyline class="line" points="70,49 150,76 230,60 310,135 390,151 470,140 550,148 630,138"></polyline>
+<g>
+<circle class="point" cx="70" cy="49" r="5"></circle><text class="value" x="56" y="34">15.43</text><text x="56" y="237">26Q1</text>
+<circle class="point" cx="150" cy="76" r="5"></circle><text class="value" x="136" y="61">12.93</text><text x="136" y="237">26Q2</text>
+<circle class="point" cx="230" cy="60" r="5"></circle><text class="value" x="216" y="45">14.36</text><text x="216" y="237">26Q3</text>
+<circle class="point" cx="310" cy="135" r="5"></circle><text class="value" x="296" y="120">7.35</text><text x="296" y="237">26Q4</text>
+<circle class="point" cx="390" cy="151" r="5"></circle><text class="value" x="376" y="136">5.83</text><text x="376" y="237">27Q1</text>
+<circle class="point" cx="470" cy="140" r="5"></circle><text class="value" x="456" y="125">6.85</text><text x="456" y="237">27Q2</text>
+<circle class="point" cx="550" cy="148" r="5"></circle><text class="value" x="536" y="133">6.05</text><text x="536" y="237">27Q3</text>
+<circle class="point" cx="630" cy="138" r="5"></circle><text class="value" x="616" y="123">7.02</text><text x="616" y="237">27Q4</text>
+</g>
+</svg></div><div class="chart-mobile"><div class="mobile-quarter-grid"><div class="mobile-quarter"><span>26Q1</span><strong>15.43%</strong><div class="mobile-vtrack"><i style="height:96.4%"></i></div></div><div class="mobile-quarter"><span>26Q2</span><strong>12.93%</strong><div class="mobile-vtrack"><i style="height:80.8%"></i></div></div><div class="mobile-quarter"><span>26Q3</span><strong>14.36%</strong><div class="mobile-vtrack"><i style="height:89.8%"></i></div></div><div class="mobile-quarter"><span>26Q4</span><strong>7.35%</strong><div class="mobile-vtrack"><i style="height:45.9%"></i></div></div><div class="mobile-quarter"><span>27Q1</span><strong>5.83%</strong><div class="mobile-vtrack"><i style="height:36.4%"></i></div></div><div class="mobile-quarter"><span>27Q2</span><strong>6.85%</strong><div class="mobile-vtrack"><i style="height:42.8%"></i></div></div><div class="mobile-quarter"><span>27Q3</span><strong>6.05%</strong><div class="mobile-vtrack"><i style="height:37.8%"></i></div></div><div class="mobile-quarter"><span>27Q4</span><strong>7.02%</strong><div class="mobile-vtrack"><i style="height:43.9%"></i></div></div></div><p class="mobile-chart-note">26Q3 為概估；26Q4 起為預測。</p></div>
+<p class="chart-caption">資料：使用者提供之簡報第 25 頁。高基期下，季度成長率由 2026 年高檔回落至 2027 年約 6%–7% 區間。</p>
+</div>
 <div class="table-wrap"><table><thead><tr><th>季度</th><th>成長率</th></tr></thead><tbody><tr><td>26Q1</td><td>15.43%</td></tr><tr><td>26Q2</td><td>12.93%</td></tr><tr><td>26Q3</td><td>14.36%</td></tr><tr><td>26Q4</td><td>7.35%</td></tr><tr><td>27Q1</td><td>5.83%</td></tr><tr><td>27Q2</td><td>6.85%</td></tr><tr><td>27Q3</td><td>6.05%</td></tr><tr><td>27Q4</td><td>7.02%</td></tr></tbody></table></div>
 <p>台經院主要項目預測：</p>
+<div class="chart-panel">
+<div class="chart-head"><div><h3>台灣 2027 年 GDP 成長率預測</h3><p class="chart-note">四家機構預測值比較（%）</p></div><div class="chart-legend"><span><i class="legend-dot" style="background:var(--chart-blue)"></i>機構預測</span></div></div>
+<div class="chart-scroll"><svg aria-label="台經院6.45%、主計總處6.04%、中經院5.97%、中央銀行5.82%的2027年GDP成長率預測長條圖" class="chart-svg" role="img" viewbox="0 0 680 260">
+<line class="axis" x1="125" x2="125" y1="30" y2="224"></line><line class="axis" x1="125" x2="640" y1="224" y2="224"></line>
+<g><text x="8" y="62">台經院</text><rect class="bar" height="28" rx="6" width="464" x="125" y="42"></rect><text class="value" x="600" y="62">6.45%</text></g>
+<g><text x="8" y="108">主計總處</text><rect class="bar alt" height="28" rx="6" width="434" x="125" y="88"></rect><text class="value" x="570" y="108">6.04%</text></g>
+<g><text x="8" y="154">中經院</text><rect class="bar alt" height="28" rx="6" width="429" x="125" y="134"></rect><text class="value" x="565" y="154">5.97%</text></g>
+<g><text x="8" y="200">中央銀行</text><rect class="bar alt" height="28" rx="6" width="418" x="125" y="180"></rect><text class="value" x="554" y="200">5.82%</text></g>
+</svg></div><div class="chart-mobile"><div class="mobile-data-list"><div class="mobile-data-item"><div class="mobile-data-top"><span>台經院</span><strong>6.45%</strong></div><div class="mobile-track"><i style="width:100.0%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>主計總處</span><strong>6.04%</strong></div><div class="mobile-track"><i style="width:93.6%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>中經院</span><strong>5.97%</strong></div><div class="mobile-track"><i style="width:92.6%"></i></div></div><div class="mobile-data-item"><div class="mobile-data-top"><span>中央銀行</span><strong>5.82%</strong></div><div class="mobile-track"><i style="width:90.2%"></i></div></div></div></div>
+<p class="chart-caption">資料：使用者提供之簡報第 25 頁。此圖呈現簡報當時的預測，不代表實際經濟成長結果。</p>
+</div>
 <div class="table-wrap"><table><thead><tr><th>項目</th><th>2026 年</th><th>2027 年</th></tr></thead><tbody><tr><td>民間消費</td><td>4.85%</td><td>3.03%</td></tr><tr><td>民間投資</td><td>12.00%</td><td>4.62%</td></tr><tr><td>商品及勞務輸出</td><td>23.64%</td><td>12.16%</td></tr><tr><td>消費者物價</td><td>2.05%</td><td>1.94%</td></tr></tbody></table></div>
 <p>解讀：2026 年出口與資本支出成長強勁，形成較高基期。2027 年增幅回落，不必然代表經濟衰退，而可能是從高速擴張回到較正常的成長水準。</p>
 <h3>4.4 新台幣匯率</h3>
-<p>講者指出，新台幣匯率不宜只用台美利差解釋，還需考慮美元走勢、外資賣出台股後的資金匯出，以及壽險業等機構投資人的避險比例與避險需求變化。</p></div></section><section class="content-section" id="section-6" data-title="五、2027 年六大金融風險"><div class="section-heading"><span class="section-index">06</span><h2>五、2027 年六大金融風險</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><p>簡報第 24 頁將歷史金融危機整理為六項風險：</p>
+<p>講者指出，新台幣匯率不宜只用台美利差解釋，還需考慮美元走勢、外資賣出台股後的資金匯出，以及壽險業等機構投資人的避險比例與避險需求變化。</p></div>
+</section><section class="content-section" data-title="五、2027 年六大金融風險" id="section-6"><div class="section-heading"><span class="section-index">06</span><h2>五、2027 年六大金融風險</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><p>簡報第 24 頁將歷史金融危機整理為六項風險：</p>
 <div class="table-wrap"><table><thead><tr><th>風險主題</th><th>歷史案例／簡報內容</th><th>核心提醒</th></tr></thead><tbody><tr><td>1. 安全陷阱</td><td>1557 年西法蘭德斯三國同時違約；2023 年美債大跌引發矽谷銀行倒閉</td><td>傳統安全資產也可能因利率或市場變化產生重大損失</td></tr><tr><td>2. 泡沫價值</td><td>19 世紀鐵路泡沫；2000 年網路泡沫</td><td>泡沫破裂後，基礎設施可能仍在，但投資人的資金未必能回收</td></tr><tr><td>3. 要命槓桿</td><td>2008 年回購市場（Repo）凍結及投行倒閉</td><td>資產價格下跌、融資管道中斷時，高槓桿會放大損失</td></tr><tr><td>4. 複雜風險</td><td>1989 年油輪漏油衍生性金融商品 CDS；2008 年合成風險轉移（SRT）</td><td>複雜商品可能透過多層交易及合約關係傳遞風險</td></tr><tr><td>5. 老調重彈</td><td>19 世紀美國野貓銀行發行私人貨幣，與現代穩定幣有相似之處</td><td>缺乏適當監管的私人發行貨幣可能帶來信用及兌付風險</td></tr><tr><td>6. 昨是今非</td><td>2008 年金融危機後，風險可能轉移至監管較少的私人融資及影子銀行</td><td>銀行體系變安全，不代表整體金融體系風險下降</td></tr></tbody></table></div>
 <h3>六大風險的共同結構</h3>
-<div class="table-wrap"><table><thead><tr><th>風險類型</th><th>核心問題</th><th>當前觀察領域</th></tr></thead><tbody><tr><td>資產錯誤定價</td><td>安全資產也可能大幅下跌</td><td>美國公債</td></tr><tr><td>投資過度</td><td>基礎建設投資無法回收</td><td>AI 資料中心</td></tr><tr><td>槓桿及流動性</td><td>融資中斷造成連鎖損失</td><td>Repo、私人信貸</td></tr><tr><td>監管套利</td><td>風險移往監管較弱領域</td><td>影子銀行、穩定幣</td></tr></tbody></table></div></div></section><section class="content-section" id="section-7" data-title="六、AI 前景與金融風險"><div class="section-heading"><span class="section-index">07</span><h2>六、AI 前景與金融風險</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><p>簡報第 26 頁列出以下觀察指標（依現場照片辨識）：</p>
+<div class="chart-panel">
+<div class="chart-head"><div><h3>六大金融風險｜互動式風險導覽</h3><p class="chart-note">點選任一項，即可查看歷史案例與當前市場提醒。</p></div></div>
+<div class="risk-explorer" id="riskExplorer">
+<button aria-pressed="true" class="risk-tile" data-risk="0"><span class="risk-no">01</span><span class="risk-copy"><b>安全陷阱</b><small>安全資產也會失靈</small></span></button>
+<button aria-pressed="false" class="risk-tile" data-risk="1"><span class="risk-no">02</span><span class="risk-copy"><b>泡沫價值</b><small>投資熱潮與資產錯價</small></span></button>
+<button aria-pressed="false" class="risk-tile" data-risk="2"><span class="risk-no">03</span><span class="risk-copy"><b>要命槓桿</b><small>融資中斷放大損失</small></span></button>
+<button aria-pressed="false" class="risk-tile" data-risk="3"><span class="risk-no">04</span><span class="risk-copy"><b>複雜風險</b><small>風險藏在多層合約</small></span></button>
+<button aria-pressed="false" class="risk-tile" data-risk="4"><span class="risk-no">05</span><span class="risk-copy"><b>老調重彈</b><small>私人貨幣與兌付疑慮</small></span></button>
+<button aria-pressed="false" class="risk-tile" data-risk="5"><span class="risk-no">06</span><span class="risk-copy"><b>昨是今非</b><small>風險轉移到監管邊界</small></span></button>
+</div>
+<div aria-live="polite" class="risk-detail" id="riskDetail"><h4>安全陷阱</h4><p>歷史案例：1557 年西法蘭德斯三國同時違約；簡報亦提及 2023 年美債大跌引發矽谷銀行倒閉。提醒：傳統安全資產仍可能因利率或市場變化產生重大損失。</p></div>
+<p class="chart-caption">分類與案例依使用者提供之簡報第 24 頁整理；此處為閱讀導覽，不代表對風險發生機率的量化評分。</p>
+</div>
+<div class="table-wrap"><table><thead><tr><th>風險類型</th><th>核心問題</th><th>當前觀察領域</th></tr></thead><tbody><tr><td>資產錯誤定價</td><td>安全資產也可能大幅下跌</td><td>美國公債</td></tr><tr><td>投資過度</td><td>基礎建設投資無法回收</td><td>AI 資料中心</td></tr><tr><td>槓桿及流動性</td><td>融資中斷造成連鎖損失</td><td>Repo、私人信貸</td></tr><tr><td>監管套利</td><td>風險移往監管較弱領域</td><td>影子銀行、穩定幣</td></tr></tbody></table></div></div>
+</section><section class="content-section" data-title="六、AI 前景與金融風險" id="section-7"><div class="section-heading"><span class="section-index">07</span><h2>六、AI 前景與金融風險</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><p>簡報第 26 頁列出以下觀察指標（依現場照片辨識）：</p>
 <div class="table-wrap"><table><thead><tr><th>指標</th><th>簡報數值</th><th>備註</th></tr></thead><tbody><tr><td>AI 債務／融資規模</td><td>6,800 億美元</td><td>統計口徑及期間需回查原始來源</td></tr><tr><td>銀行放款加速</td><td>11.7%</td><td>簡報標示美國銀行工商業貸款年化成長</td></tr><tr><td>準備金率</td><td>11%</td><td>簡報用來呈現準備金緩衝</td></tr><tr><td>再融資成本</td><td>3.97%</td><td>簡報標示 SOFR 高於準備金利率 3.90%</td></tr><tr><td>股市下跌去槓桿</td><td>-30%</td><td>簡報呈現的壓力情境</td></tr></tbody></table></div>
 <h3>6.1 AI 投資可能的兩種路徑</h3>
+<div class="chart-panel">
+<div class="chart-head"><div><h3>AI 前景｜金融風險儀表板</h3><p class="chart-note">簡報第 26 頁列示的五項市場觀察數值。</p></div></div>
+<div class="chart-grid">
+<div class="metric-card"><small>AI 債務／融資規模</small><strong>6,800 億</strong><p>美元；統計口徑與期間待核對</p></div>
+<div class="metric-card"><small>銀行放款加速</small><strong>11.7%</strong><p>簡報標示美國銀行工商業貸款年化成長</p></div>
+<div class="metric-card"><small>準備金率</small><strong>11%</strong><p>簡報用以呈現準備金緩衝</p></div>
+<div class="metric-card"><small>再融資成本</small><strong>3.97%</strong><p>簡報標示 SOFR；並列準備金利率 3.90%</p></div>
+<div class="metric-card"><small>股市下跌壓力情境</small><strong>−30%</strong><p>簡報呈現的去槓桿壓力假設</p></div>
+</div>
+<p class="chart-caption">注意：數值為簡報內容的轉錄，不是即時市場數據；不可直接拿來當作目前市場報價或風險門檻。</p>
+</div>
+<div class="chart-panel">
+<div class="chart-head"><div><h3>AI 投資循環如何傳導至金融市場</h3><p class="chart-note">AI 投資變化可能影響金融市場的傳導流程。</p></div></div>
+<div class="flowline">
+<div class="flow-step"><b>AI 投資降溫</b>企業資本支出與預期回報下修</div>
+<div class="flow-step"><b>估值修正</b>科技股及相關資產價格承壓</div>
+<div class="flow-step"><b>融資條件收緊</b>信用利差、再融資與流動性壓力上升</div>
+<div class="flow-step"><b>金融傳染風險</b>去槓桿可能擴散至整體信用市場</div>
+</div>
+<p class="chart-caption">此流程是風險傳導示意，非必然發生的預測路徑。</p>
+</div>
 <p>情境 A：AI 投資快速爆破</p>
 <ol>
 <li class="number-item">AI 投資回報不如預期。</li>
@@ -210,7 +558,8 @@ body.dark .scenario-output,body.dark .callout{background:#203443}
 <li class="number-item">市場估值緩慢修正。</li>
 <li class="number-item">金融市場可能長時間處於較低報酬及較高不確定性的環境。</li>
 </ol>
-<p>講者提醒，緩慢消風可能比快速爆破更難判斷底部，因為市場不容易出現明確的政策轉折點或反彈時機。</p></div></section><section class="content-section" id="section-8" data-title="七、壽險精算與資產負債管理的延伸觀察"><div class="section-heading"><span class="section-index">08</span><h2>七、壽險精算與資產負債管理的延伸觀察</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><p>本章為依演講內容延伸的精算觀察，並非講者原話。重點在於將總體經濟變數連結到壽險公司的資產負債表、投資風險及資本管理。</p>
+<p>講者提醒，緩慢消風可能比快速爆破更難判斷底部，因為市場不容易出現明確的政策轉折點或反彈時機。</p></div>
+</section><section class="content-section" data-title="七、壽險精算與資產負債管理的延伸觀察" id="section-8"><div class="section-heading"><span class="section-index">08</span><h2>七、壽險精算與資產負債管理的延伸觀察</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><p>本章為依演講內容延伸的精算觀察，並非講者原話。重點在於將總體經濟變數連結到壽險公司的資產負債表、投資風險及資本管理。</p>
 <h3>7.1 利率風險</h3>
 <ul>
 <li>資產端：債券再投資收益率及存續期間。</li>
@@ -238,112 +587,100 @@ body.dark .scenario-output,body.dark .callout{background:#203443}
 </ul>
 <h3>7.4 IFRS 17 與 IFRS 9 的連動觀察</h3>
 <div class="table-wrap"><table><thead><tr><th>總經變數</th><th>IFRS 17 可能影響</th><th>IFRS 9 可能影響</th></tr></thead><tbody><tr><td>利率上升</td><td>負債現值下降；CSM 與財務效果依商品特性而異</td><td>債券價格下跌</td></tr><tr><td>利率下降</td><td>負債現值上升</td><td>債券價格上升</td></tr><tr><td>信用利差擴大</td><td>需注意流動性調整及負債折現率</td><td>FVOCI 債券評價損失</td></tr><tr><td>股市下跌</td><td>參與特性商品及保險財務損益可能受影響</td><td>FVTPL 資產評價損失</td></tr><tr><td>新台幣升值</td><td>商品及資產負債幣別錯配影響</td><td>海外資產換算損益</td></tr><tr><td>信用事件</td><td>可能影響投資收益及風險管理</td><td>ECL、信用減損及資產評價</td></tr></tbody></table></div>
-<p>提醒：表格為方向性整理，實際影響須依商品現金流特性、會計分類、折現率設定、風險管理策略及資本制度判斷，不能視為所有公司或商品均適用的固定方向。</p></div></section><section class="content-section" id="section-9" data-title="八、2027 年建議追蹤指標"><div class="section-heading"><span class="section-index">09</span><h2>八、2027 年建議追蹤指標</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><div class="table-wrap"><table><thead><tr><th>追蹤項目</th><th>觀察重點</th><th>對壽險業的意義</th></tr></thead><tbody><tr><td>美國 10 年期公債殖利率</td><td>長期利率趨勢</td><td>資產負債評價</td></tr><tr><td>美國信用利差</td><td>信用風險是否擴大</td><td>債券及私人信貸風險</td></tr><tr><td>SOFR</td><td>短期融資成本</td><td>流動性及融資壓力</td></tr><tr><td>美國銀行準備金</td><td>銀行流動性</td><td>金融體系穩定性</td></tr><tr><td>AI 資本支出</td><td>投資是否持續</td><td>台灣出口及供應鏈</td></tr><tr><td>AI 企業營收與自由現金流</td><td>是否真正產生回報</td><td>科技股及信用風險</td></tr><tr><td>中東油價</td><td>能源供給風險</td><td>通膨及利率</td></tr><tr><td>USD/TWD</td><td>資本流動與匯率變化</td><td>外幣資產及避險成本</td></tr><tr><td>台灣 GDP</td><td>經濟成長動能</td><td>投資及資產配置</td></tr></tbody></table></div></div></section><section class="content-section" id="section-10" data-title="九、總結與重點判斷"><div class="section-heading"><span class="section-index">10</span><h2>九、總結與重點判斷</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><p>整場演講最重要的提醒，不是 2027 年 GDP 預測值究竟是 5.8% 或 6.4%，而是全球經濟成長可能建立在相當集中的 AI 投資及融資活動之上。表面上的經濟成長良好，不代表金融體系風險同步下降。</p>
+<p>提醒：表格為方向性整理，實際影響須依商品現金流特性、會計分類、折現率設定、風險管理策略及資本制度判斷，不能視為所有公司或商品均適用的固定方向。</p></div></section><section class="content-section" data-title="八、2027 年建議追蹤指標" id="section-9"><div class="section-heading"><span class="section-index">09</span><h2>八、2027 年建議追蹤指標</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><div class="table-wrap"><table><thead><tr><th>追蹤項目</th><th>觀察重點</th><th>對壽險業的意義</th></tr></thead><tbody><tr><td>美國 10 年期公債殖利率</td><td>長期利率趨勢</td><td>資產負債評價</td></tr><tr><td>美國信用利差</td><td>信用風險是否擴大</td><td>債券及私人信貸風險</td></tr><tr><td>SOFR</td><td>短期融資成本</td><td>流動性及融資壓力</td></tr><tr><td>美國銀行準備金</td><td>銀行流動性</td><td>金融體系穩定性</td></tr><tr><td>AI 資本支出</td><td>投資是否持續</td><td>台灣出口及供應鏈</td></tr><tr><td>AI 企業營收與自由現金流</td><td>是否真正產生回報</td><td>科技股及信用風險</td></tr><tr><td>中東油價</td><td>能源供給風險</td><td>通膨及利率</td></tr><tr><td>USD/TWD</td><td>資本流動與匯率變化</td><td>外幣資產及避險成本</td></tr><tr><td>台灣 GDP</td><td>經濟成長動能</td><td>投資及資產配置</td></tr></tbody></table></div></div></section><section class="content-section" data-title="九、總結與重點判斷" id="section-10"><div class="section-heading"><span class="section-index">10</span><h2>九、總結與重點判斷</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><p>整場演講最重要的提醒，不是 2027 年 GDP 預測值究竟是 5.8% 或 6.4%，而是全球經濟成長可能建立在相當集中的 AI 投資及融資活動之上。表面上的經濟成長良好，不代表金融體系風險同步下降。</p>
 <ol>
 <li class="number-item">AI 要看應用端，而不只是供應鏈：若終端應用無法創造足夠現金流，投資循環可能反轉。</li>
 <li class="number-item">利率風險不只是貨幣政策問題：政府債務、財政支出、企業融資及私人信貸都可能影響長期利率與信用利差。</li>
 <li class="number-item">金融風險可能正在轉移，而不是消失：銀行監管變嚴，不代表整體金融體系更安全；風險可能轉移到私人信貸、影子銀行及複雜金融商品。</li>
 </ol>
-<p>對壽險精算人員而言，進行情境分析時，不宜只設計利率上升、利率下降或股市下跌等單一風險情境；更應考慮利率、信用利差、匯率、流動性及資產價格之間的交互作用。</p></div></section><section class="content-section" id="section-11" data-title="十、資料來源、辨識限制與使用提醒"><div class="section-heading"><span class="section-index">11</span><h2>十、資料來源、辨識限制與使用提醒</h2><button class="collapse-btn" aria-label="收合本章" title="收合／展開">−</button></div><div class="section-body"><ul>
+<p>對壽險精算人員而言，進行情境分析時，不宜只設計利率上升、利率下降或股市下跌等單一風險情境；更應考慮利率、信用利差、匯率、流動性及資產價格之間的交互作用。</p></div>
+</section><section class="content-section" data-title="十、資料來源、辨識限制與使用提醒" id="section-11"><div class="section-heading"><span class="section-index">11</span><h2>十、資料來源、辨識限制與使用提醒</h2><button aria-label="收合本章" class="collapse-btn" title="收合／展開">−</button></div><div class="section-body"><ul>
 <li>主要來源：使用者提供之 2026 年 11 月精算大會經濟研究演講語音辨識逐字稿。</li>
-<li>簡報來源：使用者提供之現場簡報照片，特別是第 24 頁「2027 年六大金融風險」、第 25 頁「2027 台灣－高基期下的 6%」、第 26 頁「AI 前景－金融風險」及第 27 頁結尾頁。</li>
+<li>簡報來源：使用者提供之現場簡報照片（共 24 張），已依主題插入相關章節；包含全球經濟、能源、AI、美國選後政策、利率、台灣展望及第 24–27 頁金融風險內容。</li>
 <li>逐字稿為語音辨識文字，部分專有名詞、數字及人名可能有誤；無法辨識處未自行補寫成確定事實。</li>
 <li>台灣 GDP 預測及六大金融風險以簡報照片為主要依據；部分美國政治、聯準會及金融市場數字仍需回查原始投影片或官方資料。</li>
 <li>本文件整理的是演講當時的預測與觀點，不代表其後已實現的經濟結果。</li>
 <li>壽險 ALM、IFRS 17／IFRS 9 章節屬延伸分析，應依公司實際會計政策、商品特性及監理規範進一步判斷。</li>
 </ul>
 <p>保存建議：可將本文件作為 2027 年總經與金融風險觀察的底稿；若要對外引用數字，請先核對原始簡報及官方統計。</p></div></section>
-
-    <div class="interactive-panel">
-      <h3>2027 觀察清單</h3>
-      <p class="small-muted">可勾選已完成追蹤的項目；進度會保存在目前瀏覽器。</p>
-      <div class="watch-grid" id="watchGrid">
-        <label class="watch-item"><input type="checkbox" class="watch-check"><span>美國 10 年期公債殖利率</span></label><label class="watch-item"><input type="checkbox" class="watch-check"><span>美國信用利差</span></label><label class="watch-item"><input type="checkbox" class="watch-check"><span>SOFR 與短期融資成本</span></label><label class="watch-item"><input type="checkbox" class="watch-check"><span>美國銀行準備金</span></label><label class="watch-item"><input type="checkbox" class="watch-check"><span>AI 資本支出</span></label><label class="watch-item"><input type="checkbox" class="watch-check"><span>AI 企業營收與自由現金流</span></label><label class="watch-item"><input type="checkbox" class="watch-check"><span>中東油價與能源供給</span></label><label class="watch-item"><input type="checkbox" class="watch-check"><span>USD/TWD 與外匯避險成本</span></label><label class="watch-item"><input type="checkbox" class="watch-check"><span>台灣 GDP 與出口動能</span></label>
-      </div>
-      <div class="progress"><span id="progressBar"></span></div>
-      <div class="small-muted" id="progressText">已完成 0 / 9 項</div>
-    </div>
-
-    <div class="interactive-panel">
-      <h3>個人研究備忘</h3>
-      <p class="small-muted">可記錄後續要查證的數據、公司內部觀察或每季更新。內容只保存在這個瀏覽器，不會上傳。</p>
-      <textarea id="memo" placeholder="例如：確認 2027 台灣 GDP 預測是否更新；追蹤長天期美債殖利率與避險成本…"></textarea>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px">
-        <span class="small-muted" id="memoStatus">尚未儲存</span>
-        <button id="saveMemo">儲存備忘</button>
-      </div>
-    </div>
-
-    <div class="footer">
+<div class="interactive-panel">
+<h3>2027 觀察清單</h3>
+<p class="small-muted">可勾選已完成追蹤的項目；進度會保存在目前瀏覽器。</p>
+<div class="watch-grid" id="watchGrid">
+<label class="watch-item"><input class="watch-check" type="checkbox"/><span>美國 10 年期公債殖利率</span></label><label class="watch-item"><input class="watch-check" type="checkbox"/><span>美國信用利差</span></label><label class="watch-item"><input class="watch-check" type="checkbox"/><span>SOFR 與短期融資成本</span></label><label class="watch-item"><input class="watch-check" type="checkbox"/><span>美國銀行準備金</span></label><label class="watch-item"><input class="watch-check" type="checkbox"/><span>AI 資本支出</span></label><label class="watch-item"><input class="watch-check" type="checkbox"/><span>AI 企業營收與自由現金流</span></label><label class="watch-item"><input class="watch-check" type="checkbox"/><span>中東油價與能源供給</span></label><label class="watch-item"><input class="watch-check" type="checkbox"/><span>USD/TWD 與外匯避險成本</span></label><label class="watch-item"><input class="watch-check" type="checkbox"/><span>台灣 GDP 與出口動能</span></label>
+</div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="small-muted" id="progressText">已完成 0 / 9 項</div>
+</div>
+<div class="interactive-panel">
+<h3>個人研究備忘</h3>
+<p class="small-muted">可記錄後續要查證的數據、公司內部觀察或每季更新。內容只保存在這個瀏覽器，不會上傳。</p>
+<textarea id="memo" placeholder="例如：確認 2027 台灣 GDP 預測是否更新；追蹤長天期美債殖利率與避險成本…"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px">
+<span class="small-muted" id="memoStatus">尚未儲存</span>
+<button id="saveMemo">儲存備忘</button>
+</div>
+</div>
+<div class="footer">
       內容依使用者提供之簡報照片與逐字稿整理。數字及專有名詞仍應回查原始投影片／官方資料；精算延伸觀察不等同講者原話。
     </div>
-  </main>
-</div>
 <script>
 const scenarioData = {
-  base: ["基準情境｜全球成長 3.4%", "中東局勢逐步改善，荷姆茲海峽於 2027 年 3 月起恢復通行；AI 投資回報表現普通。"],
-  optimistic: ["樂觀情境｜AI 強勁回報", "AI 建置擴大，生產力提升提早顯現。簡報未提供可直接引用的單一成長率數字。"],
-  pessimistic: ["悲觀情境｜全球成長約 2.9%", "衝突延至 2027 年 6 月，油價高點約 130 美元；能源價格壓力可能拖累全球成長。"]
+ base:["基準情境｜全球成長 3.4%","中東局勢逐步改善，荷姆茲海峽於 2027 年 3 月起恢復通行；AI 投資回報表現普通。"],
+ optimistic:["樂觀情境｜AI 強勁回報","AI 建置擴大，生產力提升提早顯現。簡報未提供可直接引用的單一成長率數字。"],
+ pessimistic:["悲觀情境｜全球成長約 2.9%","衝突延至 2027 年 6 月，油價高點約 130 美元；能源價格壓力可能拖累全球成長。"]
 };
-document.querySelectorAll("[data-scenario]").forEach(btn => btn.addEventListener("click", () => {
-  document.querySelectorAll("[data-scenario]").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  const [title, body] = scenarioData[btn.dataset.scenario];
-  document.getElementById("scenarioOutput").innerHTML = "<strong>"+title+"</strong><br>"+body;
-}));
-
-document.querySelectorAll(".collapse-btn").forEach(btn => btn.addEventListener("click", () => {
-  const body = btn.closest(".content-section").querySelector(".section-body");
-  body.classList.toggle("hidden");
-  btn.textContent = body.classList.contains("hidden") ? "+" : "−";
-}));
-document.getElementById("expandAll").addEventListener("click", () => {
-  document.querySelectorAll(".section-body").forEach(x => x.classList.remove("hidden"));
-  document.querySelectorAll(".collapse-btn").forEach(x => x.textContent = "−");
-});
-document.getElementById("searchInput").addEventListener("input", e => {
-  const q = e.target.value.trim().toLowerCase();
-  document.querySelectorAll(".content-section").forEach(sec => {
-    const match = !q || sec.innerText.toLowerCase().includes(q);
-    sec.classList.toggle("hidden", !match);
-    if (match && q) {
-      sec.querySelector(".section-body").classList.remove("hidden");
-      sec.querySelector(".collapse-btn").textContent = "−";
-    }
-  });
-});
-document.getElementById("clearSearch").addEventListener("click", () => {
-  document.getElementById("searchInput").value = "";
-  document.querySelectorAll(".content-section").forEach(s => s.classList.remove("hidden"));
-});
-document.getElementById("themeBtn").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  document.getElementById("themeBtn").textContent = document.body.classList.contains("dark") ? "淺色模式" : "深色模式";
-});
-const checks = [...document.querySelectorAll(".watch-check")];
-function updateProgress() {
-  const n = checks.filter(c => c.checked).length;
-  document.getElementById("progressBar").style.width = (n/checks.length*100)+"%";
-  document.getElementById("progressText").textContent = `已完成 ${n} / ${checks.length} 項`;
-  localStorage.setItem("actuarial-watch", JSON.stringify(checks.map(c=>c.checked)));
+function initPageInteractions(){
+ const scenarioOutput=document.getElementById("scenarioOutput");
+ document.addEventListener("click",event=>{
+  const sb=event.target.closest("[data-scenario]");
+  if(sb){
+   const item=scenarioData[sb.dataset.scenario]; if(!item||!scenarioOutput)return;
+   document.querySelectorAll("[data-scenario]").forEach(b=>{b.classList.toggle("active",b===sb);b.setAttribute("aria-pressed",b===sb?"true":"false");});
+   scenarioOutput.innerHTML="<strong></strong><div></div>";
+   scenarioOutput.querySelector("strong").textContent=item[0];
+   scenarioOutput.querySelector("div").textContent=item[1];
+   return;
+  }
+  const cb=event.target.closest(".collapse-btn");
+  if(cb){const sec=cb.closest(".content-section");const body=sec&&sec.querySelector(".section-body");if(!body)return;
+   body.classList.toggle("hidden");cb.textContent=body.classList.contains("hidden")?"+":"−";
+   cb.setAttribute("aria-expanded",body.classList.contains("hidden")?"false":"true");}
+  const rb=event.target.closest("[data-risk]");
+  if(rb){
+   document.querySelectorAll("[data-risk]").forEach(b=>b.setAttribute("aria-pressed","false"));rb.setAttribute("aria-pressed","true");
+   const item=riskContent[Number(rb.dataset.risk)],detail=document.getElementById("riskDetail");
+   if(item&&detail){detail.innerHTML="<h4></h4><p></p>";detail.querySelector("h4").textContent=item[0];detail.querySelector("p").textContent=item[1];}
+  }
+ });
+ const expand=document.getElementById("expandAll");
+ if(expand)expand.addEventListener("click",()=>{document.querySelectorAll(".section-body").forEach(x=>x.classList.remove("hidden"));document.querySelectorAll(".collapse-btn").forEach(x=>{x.textContent="−";x.setAttribute("aria-expanded","true");});});
+ const search=document.getElementById("searchInput");
+ if(search)search.addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".content-section").forEach(sec=>{const match=!q||sec.innerText.toLowerCase().includes(q);sec.classList.toggle("hidden",!match);if(match&&q){const b=sec.querySelector(".section-body"),c=sec.querySelector(".collapse-btn");if(b)b.classList.remove("hidden");if(c){c.textContent="−";c.setAttribute("aria-expanded","true");}}});});
+ const clear=document.getElementById("clearSearch");
+ if(clear)clear.addEventListener("click",()=>{if(search)search.value="";document.querySelectorAll(".content-section").forEach(sec=>sec.classList.remove("hidden"));});
+ const theme=document.getElementById("themeBtn");
+ if(theme)theme.addEventListener("click",()=>{document.body.classList.toggle("dark");theme.textContent=document.body.classList.contains("dark")?"淺色模式":"深色模式";});
+ const checks=[...document.querySelectorAll(".watch-check")];
+ function updateProgress(){const n=checks.filter(c=>c.checked).length,bar=document.getElementById("progressBar"),txt=document.getElementById("progressText");if(bar)bar.style.width=(checks.length?n/checks.length*100:0)+"%";if(txt)txt.textContent=`已完成 ${n} / ${checks.length} 項`;try{localStorage.setItem("actuarial-watch",JSON.stringify(checks.map(c=>c.checked)));}catch(e){}}
+ try{const saved=JSON.parse(localStorage.getItem("actuarial-watch")||"[]");checks.forEach((c,i)=>c.checked=!!saved[i]);}catch(e){}
+ checks.forEach(c=>c.addEventListener("change",updateProgress));updateProgress();
+ const memo=document.getElementById("memo"),save=document.getElementById("saveMemo");
+ try{if(memo)memo.value=localStorage.getItem("actuarial-memo")||"";}catch(e){}
+ if(save)save.addEventListener("click",()=>{const status=document.getElementById("memoStatus");try{localStorage.setItem("actuarial-memo",memo?memo.value:"");if(status)status.textContent="已儲存於此瀏覽器";}catch(e){if(status)status.textContent="瀏覽器未允許本機儲存";}});
+ const links=[...document.querySelectorAll(".nav-link")];
+ if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.dataset.target===entry.target.id));}),{rootMargin:"-20% 0px -70% 0px"});document.querySelectorAll(".content-section").forEach(sec=>observer.observe(sec));}
 }
-try { const saved = JSON.parse(localStorage.getItem("actuarial-watch") || "[]"); checks.forEach((c,i)=>c.checked=!!saved[i]); } catch(e) {}
-checks.forEach(c => c.addEventListener("change", updateProgress)); updateProgress();
-const memo = document.getElementById("memo");
-try { memo.value = localStorage.getItem("actuarial-memo") || ""; } catch(e) {}
-document.getElementById("saveMemo").addEventListener("click", () => {
-  try { localStorage.setItem("actuarial-memo", memo.value); document.getElementById("memoStatus").textContent = "已儲存於此瀏覽器"; }
-  catch(e) { document.getElementById("memoStatus").textContent = "瀏覽器未允許本機儲存"; }
-});
-const links = [...document.querySelectorAll(".nav-link")];
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      links.forEach(a=>a.classList.toggle("active", a.dataset.target===entry.target.id));
-    }
-  });
-}, {rootMargin:"-20% 0px -70% 0px"});
-document.querySelectorAll(".content-section").forEach(s=>observer.observe(s));
+const riskContent=[
+ ["安全陷阱","歷史案例：1557 年西法蘭德斯三國同時違約；簡報亦提及 2023 年美債大跌引發矽谷銀行倒閉。提醒：傳統安全資產仍可能因利率或市場變化產生重大損失。"],
+ ["泡沫價值","歷史案例：19 世紀鐵路泡沫、2000 年網路泡沫。提醒：基礎設施可能留存，但投資人仍可能因估值過高或現金流不足而無法回收資金。"],
+ ["要命槓桿","歷史案例：2008 年回購市場（Repo）凍結及投行倒閉。提醒：資產價格下跌、融資管道中斷時，高槓桿會放大損失。"],
+ ["複雜風險","歷史案例：簡報提及 CDS、合成風險轉移（SRT）。提醒：多層交易及合約關係可能使風險來源與最終承擔者不易辨識。"],
+ ["老調重彈","歷史案例：19 世紀美國野貓銀行發行私人貨幣，簡報將其與現代穩定幣作比較。提醒：缺乏適當監管的私人發行貨幣可能帶來信用及兌付風險。"],
+ ["昨是今非","歷史案例：2008 年金融危機後，部分風險可能移往監管較少的私人融資及影子銀行。提醒：銀行體系變安全，不代表整體金融體系風險同步下降。"]
+];
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initPageInteractions,{once:true});else initPageInteractions();
+
 </script>
 </body>
 </html>
